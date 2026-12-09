@@ -59,7 +59,7 @@ img{max-width:100%;display:block}
 .bar span:last-child{text-align:right;color:var(--mute)}
 @media(max-width:600px){.bar{grid-template-columns:1fr 1fr}.bar span:nth-child(2){display:none}}
 </style>
-<header class="bar g"><b>Fuzool</b><nav class="mid"><span>Art Gallery</span><button id="intBtn">Interludes</button><button id="aboutBtn">About the artist</button></nav><span><button id="snd" aria-pressed="false">Sound off</button></span></header>
+<header class="bar g"><b>Fuzool</b><nav class="mid"><span>Art Gallery</span><button id="intBtn">Interludes</button><button id="aboutBtn">About the artist</button><button id="contactBtn">Contact</button></nav><span><button id="snd" aria-pressed="false">Sound off</button></span></header>
 
 <style>
 html:has(body.home){background:light-dark(#f6f5f1,#121211)}
@@ -301,6 +301,37 @@ body.home{background:transparent}
    </article>
   </div>
 </section>
+<section class="cat" id="contact" role="dialog" aria-modal="true" aria-labelledby="cttitle">
+  <div class="ctop g"><nav class="crumb"><button id="cthome">Fuzool</button><span>/</span><b>Contact</b></nav>
+  <div class="tl"><button id="ctclose">Close</button></div></div>
+  <div class="g abw">
+   <article class="wiki">
+    <header class="wh"><h1 id="cttitle">Contact</h1><p class="from">From Fuzool's art gallery</p></header>
+    <div class="wgrid">
+     <div class="wbody">
+      <p class="lead">For commissions, collaborations, or just to say something — <b>Fuzool (Muhammad Mudasir Basit)</b> is reachable directly by email, or on Instagram.</p>
+      <nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#ct-get">Get in touch</a></li><li><a href="#ct-work">Working together</a></li></ol></nav>
+
+      <h2 id="ct-get">Get in touch</h2>
+      <p>Open to commissions, collaborations and freelance work alongside his day job at Wyrd Co. Email is the fastest way to reach him; Instagram DMs work too, for anything shorter.</p>
+
+      <h2 id="ct-work">Working together</h2>
+      <p>Most inquiries are for cover art, posters, branding or campaign visuals. A short brief helps: who it's for, the deadline, and anything that should or shouldn't be in the frame. The personal collections shown here aren't commissioned work and stay his own.</p>
+     </div>
+     <aside class="ibox" aria-label="Contact details">
+      <p class="it">Fuzool</p>
+      <dl>
+       <dt>Email</dt><dd><a class="wl2" href="mailto:fuzoolmudasir@gmail.com">fuzoolmudasir@gmail.com</a></dd>
+       <dt>Instagram</dt><dd><a class="wl2" href="https://www.instagram.com/fuzoolmudasir/" target="_blank" rel="noopener">@fuzoolmudasir</a></dd>
+       <dt>Based in</dt><dd>Hyderabad, Sindh, Pakistan</dd>
+       <dt>Studio</dt><dd>Fuzool Studio</dd>
+       <dt>Availability</dt><dd>Open to commissions</dd>
+      </dl>
+     </aside>
+    </div>
+   </article>
+  </div>
+</section>
 <style>
 .readme{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--blue);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 35%,transparent);text-underline-offset:.25em;min-height:32px}
 .readme:hover,.readme:focus-visible{text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px}
@@ -413,7 +444,7 @@ h1:hover,h2:hover,h3:hover,.bar b:hover,.hot,.blk:hover .bt b,.blk:focus-visible
 @media(max-width:600px){
  .bar{grid-template-columns:1fr auto!important;grid-template-areas:"brand sound" "links links";row-gap:10px;padding-top:14px;padding-bottom:12px;min-height:0;font-size:11.5px}
  .bar>:first-child{grid-area:brand}
- .bar>.mid{grid-area:links;justify-content:flex-start!important;gap:22px;border-top:1px solid var(--rule);padding-top:10px}
+ .bar>.mid{grid-area:links;justify-content:flex-start!important;gap:16px 18px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:10px}
  .bar>:last-child{grid-area:sound;grid-column:auto!important;justify-content:flex-end!important}
  .bar .mid span{display:none}
  .bar>*,.bar .mid button,#snd{font-size:11.5px}
@@ -690,6 +721,7 @@ function render(c){
  </div>`;
 }
 function openC(id){const c=C.find(x=>x.id===id);if(!c)return;if(cur!==c){cur=c;render(c);cat.scrollTop=0}
+ if(ct.classList.contains("open"))closeCt(true);
  if(!cat.classList.contains("open")){lastFocus=document.activeElement;cat.classList.add("open");document.body.style.overflow="hidden";setTimeout(()=>$("#cclose").focus({preventScroll:true}),30)}
  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}
 function closeC(){cat.classList.remove("open");document.body.style.overflow="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
@@ -699,10 +731,16 @@ $("#cnext").onclick=()=>openC(C[(cur.ci+1)%C.length].id);
 $("#cin").addEventListener("click",e=>{if(e.target.closest("#readme")){bookOpen(cur);return}const b=e.target.closest(".blk");if(!b)return;if(b.dataset.x==="diary")bookOpen(cur);else if(b.dataset.x)vOpenX(b.dataset.x);else vOpen(+b.dataset.k)});
 /* ---------- about page ---------- */
 const ab=$("#about");let abFocus=null;
-function openA(){if(il.classList.contains("open"))closeI(true);if(cat.classList.contains("open"))closeC();abFocus=document.activeElement;ab.scrollTop=0;ab.classList.add("open");document.body.style.overflow="hidden";if(location.hash!=="#about")history.replaceState(null,"","#about");setTimeout(()=>$("#aclose").focus({preventScroll:true}),30)}
+function openA(){if(il.classList.contains("open"))closeI(true);if(cat.classList.contains("open"))closeC();if(ct.classList.contains("open"))closeCt(true);abFocus=document.activeElement;ab.scrollTop=0;ab.classList.add("open");document.body.style.overflow="hidden";if(location.hash!=="#about")history.replaceState(null,"","#about");setTimeout(()=>$("#aclose").focus({preventScroll:true}),30)}
 function closeA(keep){ab.classList.remove("open");if(!keep){document.body.style.overflow="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);abFocus&&abFocus.focus&&abFocus.focus({preventScroll:true})}}
 $("#aboutBtn").onclick=openA;$("#aclose").onclick=()=>closeA();$("#ahome").onclick=()=>closeA();
 $("#about").addEventListener("click",e=>{const a=e.target.closest('.toc a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)$("#about").scrollTo({top:t.offsetTop-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+/* ---------- contact page ---------- */
+const ct=$("#contact");let ctFocus=null;
+function openCt(){if(il.classList.contains("open"))closeI(true);if(cat.classList.contains("open"))closeC();if(ab.classList.contains("open"))closeA(true);ctFocus=document.activeElement;ct.scrollTop=0;ct.classList.add("open");document.body.style.overflow="hidden";if(location.hash!=="#contact")history.replaceState(null,"","#contact");setTimeout(()=>$("#ctclose").focus({preventScroll:true}),30)}
+function closeCt(keep){ct.classList.remove("open");if(!keep){document.body.style.overflow="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);ctFocus&&ctFocus.focus&&ctFocus.focus({preventScroll:true})}}
+$("#contactBtn").onclick=openCt;$("#ctclose").onclick=()=>closeCt();$("#cthome").onclick=()=>closeCt();
+$("#contact").addEventListener("click",e=>{const a=e.target.closest('.toc a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)$("#contact").scrollTo({top:t.offsetTop-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 /* ---------- read me: a wiki-style article for each collection ---------- */
 const WIKI={
  "paracetamol":{type:"Digital art series",prev:null,next:"paracetamol-vol-2",track:"Sharmeeli, Frappe Ash & toorjo dey",
@@ -774,10 +812,10 @@ $("#tapes").innerHTML=C.filter(c=>c.mix).map(c=>`<button class="itile tape" data
 $("#tapes").addEventListener("click",e=>{const b=e.target.closest(".tape");if(!b)return;closeI(true);openC(b.dataset.id)});
 $("#tapes").addEventListener("pointerover",e=>{const b=e.target.closest(".tape");if(b&&typeof playFor==="function")playFor(b.dataset.id)});
 $("#tapes").addEventListener("pointerleave",()=>{if(typeof playFor==="function")playFor(null)});
-function openI(){if(cat.classList.contains("open"))closeC();if(ab.classList.contains("open"))closeA(true);ilFocus=document.activeElement;il.scrollTop=0;il.classList.add("open");document.body.style.overflow="hidden";if(location.hash!=="#interludes")history.replaceState(null,"","#interludes");setTimeout(()=>$("#iclose").focus({preventScroll:true}),30)}
+function openI(){if(cat.classList.contains("open"))closeC();if(ab.classList.contains("open"))closeA(true);if(ct.classList.contains("open"))closeCt(true);ilFocus=document.activeElement;il.scrollTop=0;il.classList.add("open");document.body.style.overflow="hidden";if(location.hash!=="#interludes")history.replaceState(null,"","#interludes");setTimeout(()=>$("#iclose").focus({preventScroll:true}),30)}
 function closeI(keep){il.classList.remove("open");if(typeof playFor==="function")playFor(null);if(!keep){document.body.style.overflow="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);ilFocus&&ilFocus.focus&&ilFocus.focus({preventScroll:true})}}
 $("#intBtn").onclick=openI;$("#iclose").onclick=()=>closeI();$("#ihome").onclick=()=>closeI();
-const fromHash=()=>{const id=location.hash.slice(1);if(id==="interludes"){openI();return}if(id==="about")openA();else if(C.some(c=>c.id===id)){closeA(true);openC(id)}else{if(cat.classList.contains("open")&&!id)closeC();if(ab.classList.contains("open")&&!id)closeA()}};
+const fromHash=()=>{const id=location.hash.slice(1);if(id==="interludes"){openI();return}if(id==="about")openA();else if(id==="contact")openCt();else if(C.some(c=>c.id===id)){closeA(true);closeCt(true);openC(id)}else{if(cat.classList.contains("open")&&!id)closeC();if(ab.classList.contains("open")&&!id)closeA();if(ct.classList.contains("open")&&!id)closeCt()}};
 addEventListener("hashchange",fromHash);
 
 /* ---------- viewer ---------- */
@@ -801,6 +839,7 @@ addEventListener("keydown",e=>{
  if(vw.classList.contains("open")){if(e.key==="Escape")vClose();if(!$("#vx").hidden){if(e.key==="ArrowRight")$("#vx").click();if(e.key==="ArrowLeft")$("#vp").click()}return}
  if(il.classList.contains("open")&&e.key==="Escape"&&!cat.classList.contains("open")){closeI();return}
  if(ab.classList.contains("open")&&e.key==="Escape"){closeA();return}
+ if(ct.classList.contains("open")&&e.key==="Escape"){closeCt();return}
  if(cat.classList.contains("open")&&e.key==="Escape")closeC();
 });
 fromHash();
