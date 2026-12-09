@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuzool Art Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* VOICE  hushed exhibition: a record shop window, then an archive
+   IDEA   collections are albums; the catalog is a plain index card wall
+   PICTURE three 3D CD jewel cases in a receding diagonal stack, lit by the pointer, cover under clear plastic
+   COLOUR white wall, black ink, one grey for meta; the art carries all colour
+   TYPE   JetBrains Mono for headings and the all-caps nav bars, SF Pro Display for text; hover = sharp blue with a wavy underline
+   LAYOUT thin text bar, sleeves in one row (a swipe row on phones), small-text info band; catalog = header + block grid */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0d0d);--ink:light-dark(#111,#eee);--mute:light-dark(#8b8b8b,#8a8a8a);--rule:light-dark(#e6e6e6,#262626);--block:light-dark(#f4f4f4,#171717);--f:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 15px/1.45 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.g{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="home">
+<style>
+#ld{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:
+ radial-gradient(70% 55% at 12% 16%,hsla(330,70%,84%,.9) 0%,hsla(330,70%,84%,0) 68%),
+ radial-gradient(60% 55% at 90% 58%,hsla(95,62%,76%,.8) 0%,hsla(95,62%,76%,0) 66%),
+ radial-gradient(80% 50% at 30% 100%,hsla(38,72%,72%,.85) 0%,hsla(38,72%,72%,0) 70%),
+ linear-gradient(to bottom,#f6f2ee 0%,hsla(330,64%,82%,1) 34%,hsla(38,70%,80%,1) 62%,hsla(330,58%,74%,1) 84%,hsla(95,55%,76%,1) 100%);
+ transition:opacity .9s ease,visibility 0s linear .9s;color:#111}
+#ld::before{content:"";position:absolute;inset:0;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#ld .in{position:relative;display:grid;justify-items:center;gap:14px;font:500 12px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .6s}
+#ld .ln{width:min(220px,46vw);height:4px;border-radius:4px;background:rgba(0,0,0,.14);overflow:hidden}
+#ld .ln i{display:block;height:100%;width:100%;border-radius:4px;background:#111;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#ld .pc{font-size:11px;opacity:.55;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+#ld.out{opacity:0;visibility:hidden}
+#ld.out .in{transform:translateY(-14px);opacity:0}
+@media (prefers-reduced-motion:reduce){#ld,#ld .in,#ld .ln i{transition-duration:.01s}}
+</style>
+<div id="ld" role="status" aria-label="Loading"><div class="in"><div class="ln"><i></i></div></div></div>
+<div class="bgx" id="bgx" aria-hidden="true"></div><canvas class="grain" id="grain" aria-hidden="true"></canvas>
+
+<style>
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:16px;padding-bottom:16px;font-size:14px}
+.bar b{font-weight:600}
+.bar span:nth-child(2){text-align:center;color:var(--mute)}
+.bar .mid{display:flex;justify-content:center;gap:26px;color:var(--mute)}
+.bar .mid button{text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+@media(max-width:600px){.bar{grid-template-columns:1fr auto}.bar .mid span{display:none}.bar .mid{justify-content:flex-end}.bar>span:last-child{grid-column:1/-1;text-align:left}}
+.bar,.info{position:relative}
+.bar span:last-child{text-align:right;color:var(--mute)}
+@media(max-width:600px){.bar{grid-template-columns:1fr 1fr}.bar span:nth-child(2){display:none}}
+</style>
+<header class="bar g"><b>Fuzool</b><nav class="mid"><span>Art Gallery</span><button id="intBtn">Interludes</button><button id="aboutBtn">About the artist</button></nav><span><button id="snd" aria-pressed="false">Sound off</button></span></header>
+
+<style>
+html:has(body.home){background:light-dark(#f6f5f1,#121211)}
+body.home{background:transparent}
+.home{--mute:light-dark(#4d4c47,#a3a29c);--rule:light-dark(rgba(0,0,0,.1),#2a2a28)}
+.bgx,.grain{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.bgx div{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.bgx div.on,.bgx div.base{opacity:1}
+.grain{opacity:1}
+.stage{min-height:calc(100svh - 120px);display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,56px);padding-block:24px 40px}
+.row{position:relative;height:clamp(420px,68svh,760px);perspective:3200px;perspective-origin:50% 40%}
+.stk{--tx:0;--ty:0;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(calc(8deg - var(--ty)*4deg)) rotateY(calc(-38deg + var(--tx)*8deg));transition:transform 1.4s cubic-bezier(.16,.8,.2,1)}
+@property --up{syntax:'<length>';inherits:true;initial-value:0px}
+.alb{position:absolute;left:calc(var(--w)/-2);top:calc(var(--h)/-2);transform-style:preserve-3d;transform:translate3d(var(--ax,0px),calc(var(--ay,0px) - var(--up)),var(--az,0px)) scale(var(--sc,1));transition:--up .7s cubic-bezier(.2,.7,.2,1),--lift .7s cubic-bezier(.2,.7,.2,1)}
+.alb,.stk{--w:min(36vw,52svh,460px);}
+.alb{--h:calc(var(--w)*.88);--t:calc(var(--w)*.07);--rx:0deg;--ry:0deg;--lift:0px;--lx:30%;--ly:20%;--g:30%;--sx:0px;--sy:20px;--sp:#d8d8d8;}
+.case{display:block;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d}
+@property --lift{syntax:'<length>';inherits:true;initial-value:0px}
+.obj{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry))}
+.f{position:absolute;inset:0;backface-visibility:hidden}
+.front{transform:translateZ(calc(var(--t)/2));box-shadow:var(--sx) var(--sy) 34px -8px rgba(0,0,0,.42),calc(var(--sx)/4) calc(var(--sy)/4) 6px rgba(0,0,0,.14);border-radius:2px}
+.spine{position:absolute;left:1.3%;top:2.2%;bottom:2.2%;width:7.4%;background:linear-gradient(90deg,color-mix(in srgb,var(--sp) 82%,#000),var(--sp) 45%,color-mix(in srgb,var(--sp) 88%,#fff))}
+.ins{position:absolute;left:10.6%;right:1.7%;top:2.2%;bottom:2.2%;overflow:hidden;background:#222}
+.ins img{width:100%;height:100%;object-fit:cover}
+.hinge{position:absolute;left:0;top:0;bottom:0;width:9.6%;border-right:1px solid rgba(255,255,255,.55);background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,rgba(255,255,255,0) 1px 3px),linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,.04))}
+.hinge::after{content:"";position:absolute;right:-2px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.12)}
+.plas{position:absolute;inset:0;border-radius:2px;border:1px solid rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.09),inset 0 0 0 2px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(0,0,0,.12);background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.03))}
+.plas::before,.plas::after{content:"";position:absolute;right:.5%;width:.9%;height:10%;background:rgba(255,255,255,.5);border-radius:1px}
+.plas::before{top:9%}.plas::after{bottom:9%}
+.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) calc(var(--g) - 16%),rgba(255,255,255,.26) var(--g),rgba(255,255,255,0) calc(var(--g) + 9%)),radial-gradient(circle at var(--lx) var(--ly),rgba(255,255,255,.3),rgba(255,255,255,0) 45%)}
+.sh{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--lx) var(--ly),rgba(0,0,0,0) 40%,rgba(0,0,0,.22) 115%)}
+.e{position:absolute;background:linear-gradient(rgba(255,255,255,.62),rgba(225,225,220,.4))}
+.er,.el{width:var(--t);height:100%;left:calc(50% - var(--t)/2)}
+.er{transform:rotateY(90deg) translateZ(calc(var(--w)/2));background:linear-gradient(90deg,rgba(210,210,205,.55),rgba(160,160,155,.5))}
+.el{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.et,.eb{height:var(--t);width:100%;top:calc(50% - var(--t)/2)}
+.et{transform:rotateX(90deg) translateZ(calc(var(--h)/2));background:rgba(255,255,255,.7)}
+.eb{transform:rotateX(-90deg) translateZ(calc(var(--h)/2));background:rgba(140,140,135,.55)}
+/* rating sticker: stuck on the plastic, glossy, top corner lifting */
+.rate{position:absolute;left:13%;bottom:5.5%;width:14.5%;aspect-ratio:1200/1675;transform:rotate(-5deg);filter:drop-shadow(0 .5px .5px rgba(0,0,0,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.22))}
+.rate .pic{position:absolute;inset:0;overflow:hidden;border-radius:2px;clip-path:polygon(0 0,74% 0,100% 19%,100% 100%,0 100%)}
+.rate .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.rate .tex{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rate .gl{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0) calc(var(--g) - 14%),rgba(255,255,255,.62) var(--g),rgba(255,255,255,0) calc(var(--g) + 7%)),linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%,rgba(0,0,0,.08))}
+.rate .flap{position:absolute;inset:0;clip-path:polygon(74% 0,100% 19%,74% 19%);background:linear-gradient(225deg,#d9d6cf 0%,#fbfaf7 45%,#e7e4de 100%)}
+.rate::after{content:"";position:absolute;inset:0;clip-path:polygon(74% 0,100% 0,100% 19%);background:linear-gradient(225deg,rgba(0,0,0,0) 80%,rgba(0,0,0,.22) 88%,rgba(0,0,0,0) 91%);pointer-events:none}
+.alb:hover,.alb:focus-within{--up:calc(var(--h)*.16);--lift:10px}
+.alb .f,.alb .e{transition:opacity .5s ease}
+.stk.focus .alb:not(.on) .f,.stk.focus .alb:not(.on) .e{opacity:0}
+.stage{position:relative}
+.side{position:absolute;top:50%;--dx:0px;transform:translate(var(--dx),-50%);transition:transform .9s cubic-bezier(.2,.75,.2,1);width:min(290px,21vw);font-size:15px;line-height:1.45}
+.sl{left:max(20px,env(safe-area-inset-left,0px))}
+.sr{right:max(20px,env(safe-area-inset-right,0px));text-align:right}
+.sl p{margin:0 0 10px}
+.sl .k,.sr .k{font-size:13px;color:var(--mute);margin:0 0 8px}
+.sr h2{margin:0 0 8px;font-size:clamp(26px,2.6vw,38px);line-height:1.04;text-wrap:balance}
+.sr dl{margin:14px 0 0;display:grid;gap:2px;font-size:14px}
+.sr dt{color:var(--mute);font-size:12.5px;margin-top:8px}.sr dd{margin:0}
+.alb,.stk{--w:min(30vw,52svh,440px)}
+@media(max-width:980px){
+ .stage{justify-content:flex-start}
+ .side{position:static;transform:none;width:auto;text-align:left;max-width:560px}
+ .sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+ .alb,.stk{--w:min(46vw,44svh)}
+}
+@media(max-width:600px){
+ .alb,.stk{--w:min(58vw,40svh)}
+ .stk{transform:rotateX(8deg) rotateY(-32deg)}
+ .row{height:clamp(340px,54svh,560px)}
+ .sides{grid-template-columns:1fr}
+ .sr{order:-1}
+}
+</style>
+<main class="stage" id="stage">
+  <div class="row" id="row" aria-label="Art collections"><div class="stk" id="stk"></div></div>
+  <div class="dots" id="dots" aria-label="Choose a collection"></div>
+  <div class="sides" aria-live="polite">
+   <div class="side sl" id="sl"></div>
+   <div class="side sr" id="sr"></div>
+  </div>
+</main>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid var(--rule);padding-top:20px;padding-bottom:28px;font-size:14px}
+.info h2{font-size:14px;margin:0 0 6px}
+.info p{margin:0;color:var(--mute);max-width:34em}
+.info ul{list-style:none;margin:0;padding:0}
+.info li button{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule);text-align:left;min-height:26px}
+.info li button:hover{text-decoration-color:var(--ink)}
+.info .c2{grid-column:span 2}
+@media(max-width:760px){.info{grid-template-columns:1fr 1fr}.info .c2{grid-column:1/-1}}
+</style>
+<footer class="info g">
+  <div class="c2"><h2>About</h2><p>Personal art collections by Fuzool (Muhammad Mudasir Basit), a self-taught visual artist. Three chapters of one feeling: the first dose, the expiry date, the metamorphosis.</p></div>
+  <div><h2>Collections</h2><ul id="clist"></ul></div>
+  <div><h2>Studio</h2><p>Fuzool Studio<br>Hyderabad, Sindh, Pakistan<br>© 2026</p></div>
+  <div class="igrow"><h2>Instagram</h2><a class="ig" href="https://www.instagram.com/fuzoolmudasir/" target="_blank" rel="noopener">@fuzoolmudasir</a><span>Follow the work as it's made</span></div>
+</footer>
+
+<style>
+.cat{position:fixed;inset:0;z-index:20;background:var(--bg);--mute:light-dark(#8b8b8b,#8a8a8a);--rule:light-dark(#e6e6e6,#262626);overflow:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+.cat.open{opacity:1;visibility:visible;transition:opacity .2s}
+.ctop{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;font-size:14px;border-bottom:1px solid var(--rule)}
+.crumb{display:flex;gap:6px;flex-wrap:wrap;color:var(--mute)}
+.crumb button:hover,.tl button:hover{color:var(--ink)}
+.crumb b{color:var(--ink);font-weight:500}
+.tl{display:flex;gap:18px;color:var(--mute)}
+.tl button{min-height:32px}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding-top:40px;padding-bottom:36px}
+.chead h1{margin:0;font-size:clamp(30px,3.2vw,44px);line-height:1.04}
+.meta{margin:8px 0 0;color:var(--mute);font-size:14px}
+.desc p{margin:0 0 10px;max-width:38em}
+.desc p.q{color:var(--mute)}
+@media(max-width:760px){.chead{grid-template-columns:1fr}}
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,42vw),1fr));gap:44px 28px;padding-bottom:64px}
+.gh{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px;margin-top:8px}
+.gh b{color:var(--ink);font-weight:500}
+.blk{display:flex;flex-direction:column;gap:10px;text-align:left}
+.sq{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative}
+.sq img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.blk:hover .sq img{outline:1px solid var(--rule);outline-offset:6px}
+.txt{width:100%;height:100%;border:1px solid var(--rule);padding:14px;font-size:14px;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between}
+.txt span{color:var(--mute);font-size:13px}
+.bt{font-size:13px;line-height:1.3;text-align:center}
+.bt span{display:block;color:var(--mute)}
+.stand{grid-column:1/-1;font-size:13px;color:var(--mute);margin:0}
+</style>
+<section class="cat" id="cat" role="dialog" aria-modal="true" aria-labelledby="ctitle">
+  <div class="ctop g"><nav class="crumb"><button id="home">Fuzool</button><span>/</span><span>Art Gallery</span><span>/</span><b id="cname"></b></nav>
+  <div class="tl"><button id="cprev">Previous</button><button id="cnext">Next</button><button id="cclose">Close</button></div></div>
+  <div class="g" id="cin"></div>
+</section>
+
+
+<style>
+.ilw{max-width:1120px;margin:0 auto;padding-top:48px;padding-bottom:96px}
+.ilh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;border-bottom:1px solid var(--rule);padding-bottom:22px}
+.ilh h1{margin:0;font-size:clamp(30px,3.6vw,48px);line-height:1;text-transform:uppercase;letter-spacing:-.03em}
+.ilh p{margin:0;font-size:16px;line-height:1.6;max-width:34em;color:var(--ink)}
+.tapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,80vw),340px));justify-content:center;gap:48px 40px;padding-top:56px}
+.itile{display:flex;flex-direction:column;gap:14px;text-align:left}
+.ic{display:block;aspect-ratio:4/5;overflow:hidden;box-shadow:0 22px 40px -24px rgba(0,0,0,.45)}
+.ic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.itile:hover .ic img{transform:scale(1.03)}
+.tcap{font-size:14px;line-height:1.35}
+.tcap b{display:block;font-family:var(--mono);font-weight:500;letter-spacing:-.02em;font-size:15px}
+.tcap span{color:var(--mute)}
+.itile:hover .tcap b,.itile:focus-visible .tcap b{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+@media(max-width:760px){.ilh{grid-template-columns:1fr}}
+</style>
+<section class="cat" id="intl" role="dialog" aria-modal="true" aria-labelledby="ititle">
+  <div class="ctop g"><nav class="crumb"><button id="ihome">Fuzool</button><span>/</span><b>Interludes</b></nav>
+  <div class="tl"><button id="iclose">Close</button></div></div>
+  <div class="g ilw">
+   <header class="ilh"><h1 id="ititle">Interludes</h1><p>The short series between the albums. Fewer pieces, same feeling. Click a cover to open it.</p></header>
+   <div class="tapes" id="tapes"></div>
+  </div>
+</section>
+<style>
+.abw{max-width:1040px;margin:0 auto;padding-top:40px;padding-bottom:96px}
+.wh{border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:18px}
+.wh h1{text-transform:uppercase;margin:0;font-size:clamp(28px,3.2vw,40px);line-height:1.08;letter-spacing:-.03em}
+.from{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.wbody{font-size:16px;line-height:1.65;max-width:42em}
+.wbody p{margin:0 0 14px}
+.wbody h2{margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule);font-size:18px;letter-spacing:-.03em}
+.lead{font-size:17px}
+.toc{display:inline-block;border:1px solid var(--rule);background:var(--block);padding:12px 18px 10px;margin:6px 0 4px;font-size:14px}
+.toc b{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.toc ol{margin:8px 0 0;padding-left:20px}
+.toc li{margin:3px 0}
+.toc a,.wl2{color:var(--blue);text-decoration:none}
+.toc a:hover,.wl2:hover{text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.works{margin:0 0 14px;padding-left:20px}.works li{margin:5px 0}
+.ibox{position:sticky;top:80px;border:1px solid var(--rule);background:var(--block);padding:14px 16px;font-size:13.5px}
+.it{text-transform:uppercase;margin:0 0 10px;text-align:center;font-family:var(--mono);font-weight:500;font-size:15px;letter-spacing:-.02em}
+.ibox dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 12px;margin:0}
+.ibox dt{font-weight:600}.ibox dd{margin:0}
+@media(max-width:860px){.wgrid{grid-template-columns:1fr}.ibox{position:static;order:-1}}
+</style>
+<section class="cat" id="about" role="dialog" aria-modal="true" aria-labelledby="atitle">
+  <div class="ctop g"><nav class="crumb"><button id="ahome">Fuzool</button><span>/</span><b>About the artist</b></nav>
+  <div class="tl"><button id="aclose">Close</button></div></div>
+  <div class="g abw">
+   <article class="wiki">
+    <header class="wh"><h1 id="atitle">Muhammad Mudasir Basit</h1><p class="from">From Fuzool's art gallery</p></header>
+    <div class="wgrid">
+     <div class="wbody">
+      <p class="lead"><b>Muhammad Mudasir Basit</b>, known as <b>Fuzool</b>, is a self-taught visual artist and graphic designer from Hyderabad, Sindh, Pakistan. He is known for narrative art collections built like music albums, including <i>PARACETAMOL//</i>, <i>PARACETAMOL Vol. 2</i> and <i>Caterpillar's Emotional Conflict</i>.</p>
+      <nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#w-practice">Practice</a></li><li><a href="#w-style">Visual style</a></li><li><a href="#w-influences">Influences</a></li><li><a href="#w-career">Career</a></li><li><a href="#w-works">Collections</a></li><li><a href="#w-links">External links</a></li></ol></nav>
+
+      <h2 id="w-practice">Practice</h2>
+      <p>Fuzool works without formal art training, learning by making, posting and making again. Each collection begins as a written story in a notebook, taken from something that happened in his own life. The story is then broken into chapters, disks and tracks, much like an album, with intros, interludes and a closing piece that asks a question rather than answering one.</p>
+      <p>The people in his work appear under code names such as Paracetamol, Raven and R-MN, and their faces are always hidden, each in a different way: a naqab, a helmet, shadow, a pixel censor or a blank label. In his words, the people stay private, but the feeling doesn't.</p>
+
+      <h2 id="w-style">Visual style</h2>
+      <p>His visual language draws on halftone grain, VHS overlays, duotone colour, chromatic aberration, riso printing and ASCII art. Urdu and English type often sit side by side. Titles follow clinical and digital naming conventions, using double slashes, file names and drive letters, as in <i>PARACETAMOL//</i>, <i>documents/NIMO.zip/</i> and <i>LOCAL DISK (A)</i>.</p>
+      <p>He also uses image generation tools, art-directing them heavily so the results look photographic and natural rather than machine-made. His stated rule for all of his work is that it has to be visually strong and carry real meaning at the same time.</p>
+
+      <h2 id="w-influences">Influences</h2>
+      <p>His work is closely tied to Pakistan's Desi Hip-Hop scene. He has cited Kendrick Lamar, Talha Anjum and Uzair Khan among the artists whose storytelling shapes how he structures and names his collections.</p>
+
+      <h2 id="w-career">Career</h2>
+      <p>Alongside his personal practice, Fuzool works as a Junior Designer at Wyrd Co., a creative agency in Karachi, where he designs branding, posters, cover art and campaigns for local and international clients. His independent work is released through his own practice, Fuzool Studio.</p>
+
+      <h2 id="w-works">Collections</h2>
+      <ul class="works">
+       <li><i>PARACETAMOL//</i>: ASCII and cybercore series on one-sided feelings</li>
+       <li><i>BEKHABAR</i>: mixed-media carousel on immature teenage relationships</li>
+       <li><i>GARAM TASEER</i>: thermal-imaging series</li>
+       <li><i>STAR KID//</i>: a birthday self-declaration</li>
+       <li><i>PROXIMITY//</i>: observations of the people closest to him</li>
+       <li><i>PARACETAMOL Vol. 2</i>: cinematic posters on a final school year, including <i>RESTRICTED BAGHEECHA</i> with @thesketchy_shan</li>
+       <li><i>PSYCOSIS.sys</i>: two pieces on the space between 3am clarity and 3am collapse</li>
+       <li><i>Caterpillar's Emotional Conflict</i> (2026): files across three local disks</li>
+       <li><i>FUZOOL EULOGY</i>: announced</li>
+      </ul>
+
+      <h2 id="w-links">External links</h2>
+      <ul class="works"><li>Instagram: <a class="wl2" href="https://www.instagram.com/fuzoolmudasir/" target="_blank" rel="noopener">@fuzoolmudasir</a></li></ul>
+     </div>
+     <aside class="ibox" aria-label="Summary">
+      <p class="it">Fuzool</p>
+      <dl>
+       <dt>Name</dt><dd>Muhammad Mudasir Basit</dd>
+       <dt>Known as</dt><dd>Fuzool</dd>
+       <dt>Based in</dt><dd>Hyderabad, Sindh, Pakistan</dd>
+       <dt>Occupation</dt><dd>Visual artist, graphic designer</dd>
+       <dt>Training</dt><dd>Self-taught</dd>
+       <dt>Studio</dt><dd>Fuzool Studio</dd>
+       <dt>Notable works</dt><dd>PARACETAMOL//<br>PARACETAMOL Vol. 2<br>PSYCOSIS.sys<br>Caterpillar's Emotional Conflict</dd>
+       <dt>Instagram</dt><dd><a class="wl2" href="https://www.instagram.com/fuzoolmudasir/" target="_blank" rel="noopener">@fuzoolmudasir</a></dd>
+      </dl>
+     </aside>
+    </div>
+   </article>
+  </div>
+</section>
+<style>
+.readme{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--blue);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 35%,transparent);text-underline-offset:.25em;min-height:32px}
+.readme:hover,.readme:focus-visible{text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px}
+.bk{position:fixed;inset:0;z-index:35;background:var(--bg);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
+.bk.open{opacity:1;visibility:visible;transition:opacity .25s}
+.bkbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.02em}
+.bkbar span{color:var(--mute)}
+.bkbar button{min-height:32px}
+.bkbar button:hover{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.bkin{flex:1;overflow:auto;overscroll-behavior:contain}
+.wcar{margin:12px 0 6px;background:var(--block);border:1px solid var(--rule);padding:14px 0 6px}
+.wcar .pg img{height:min(62svh,560px)}
+.wcn{display:flex;justify-content:center;align-items:center;gap:18px;font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-top:8px}
+.wcn button{min-height:32px}.wcn button:hover{color:var(--blue);text-decoration:underline wavy var(--blue)}
+.wcn button:disabled{opacity:.35}
+.wgh{margin:14px 0 4px!important;font-size:14px}
+.icov{width:100%;aspect-ratio:1;object-fit:cover;margin:0 0 12px;display:block}
+.ibox .wl2{text-align:left;color:var(--blue)}
+.desk{width:100%;height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.desk::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;display:grid;place-items:center;scroll-snap-align:center;padding:8px 20px}
+.pg img{height:min(calc(100svh - 190px),760px);width:auto;max-width:100%;object-fit:contain;box-shadow:0 18px 40px -20px rgba(0,0,0,.4)}
+.bkdots{display:flex;justify-content:center;gap:4px;margin:0 0 14px}
+.bkdots button{width:28px;height:28px;display:grid;place-items:center}
+.bkdots span{width:7px;height:7px;border-radius:50%;border:1px solid var(--ink)}
+.bkdots .on span{background:var(--ink)}
+.bkhint{text-align:center;font-size:13px;color:var(--mute);margin:0 0 18px}
+</style>
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bkt">
+  <div class="bkbar"><b id="bkt">Read me</b><span style="display:flex;gap:18px;color:var(--ink)"><button id="bkq">Close</button></span></div>
+  <div class="bkin" id="bkin"></div>
+</div>
+</div>
+<style>
+.vw{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) 320px;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s linear .15s}
+.vw.open{opacity:1;visibility:visible;transition:opacity .15s}
+.vf{display:flex;align-items:center;justify-content:center;padding:clamp(16px,3vw,48px);min-height:0;background:var(--block)}
+.vf img{max-height:calc(100svh - 2*clamp(16px,3vw,48px));max-width:100%;width:auto;object-fit:contain}
+.vs{border-left:1px solid var(--rule);padding:20px;display:flex;flex-direction:column;gap:14px;font-size:14px;overflow:auto}
+.vs h3{margin:0;font-size:22px;line-height:1.1}
+.vs p{margin:0}
+.vs .m{color:var(--mute);font-size:13px}
+.eds{display:flex;gap:6px;flex-wrap:wrap}
+.eds button{width:48px;height:60px;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;background:var(--block)}
+.eds button.on{border-color:var(--ink)}
+.eds img{max-width:100%;max-height:100%}
+.vn{display:flex;gap:18px;margin-top:auto;color:var(--mute)}
+.vn button{min-height:36px}.vn button:hover{color:var(--ink)}
+@media(max-width:760px){.vw{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.vs{border-left:0;border-top:1px solid var(--rule);max-height:42svh}.vf img{max-height:52svh}}
+</style>
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="vf"><img id="vimg" alt=""></div>
+  <aside class="vs"><span class="m" id="vc"></span><h3 id="vt"></h3><p id="vn"></p><span class="m" id="vg"></span><div class="eds" id="ve"></div>
+  <div class="vn"><button id="vp">Previous</button><button id="vx">Next</button><button id="vq">Close</button></div></aside>
+</div>
+
+<style>
+::selection{color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,transparent);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-skip-ink:none}
+:root{--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--blue:light-dark(#0019ff,#6e86ff);--serif:"Times New Roman",Times,"Liberation Serif",serif}
+h1,h2,h3,.bar,.ctop{font-family:var(--mono);letter-spacing:-.02em}
+h1,h2,h3{font-weight:500}
+.bar,.ctop,.bar .mid button{text-transform:uppercase;font-size:12.5px;letter-spacing:.02em}
+.bar b{font-weight:600}
+#snd{text-transform:uppercase;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px;line-height:1}
+.bar{align-items:center;min-height:52px}
+.bar>*{display:flex;align-items:center;line-height:1;font-size:12.5px;font-weight:500;color:var(--ink)}
+.bar>:first-child{justify-content:flex-start}.bar>.mid{justify-content:center}.bar>:last-child{justify-content:flex-end}
+.bar .mid span,.bar .mid button{font:inherit;color:inherit;letter-spacing:.02em}
+.bar .mid span{color:var(--mute)}
+#snd::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor}
+#snd[aria-pressed=true]{color:var(--ink)}#snd[aria-pressed=true]::before{background:var(--blue);border-color:var(--blue)}
+#snd:hover{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.np{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.np i{display:inline-flex;gap:2px;align-items:flex-end;height:11px}.np i b{width:2px;background:var(--blue);animation:eq .9s ease-in-out infinite alternate}
+.np i b:nth-child(2){animation-delay:-.3s}.np i b:nth-child(3){animation-delay:-.6s}
+@keyframes eq{from{height:2px}to{height:11px}}
+.sr h2{font-size:clamp(22px,2.2vw,32px);letter-spacing:-.04em;line-height:1.08}
+.chead h1{font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em;line-height:1.08}
+.vs h3{font-size:20px;letter-spacing:-.03em}
+.info h2{font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.igrow{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;border-top:1px solid var(--rule);padding-top:18px;margin-top:4px}
+.igrow h2{margin:0}
+.ig{font-family:var(--mono);font-size:clamp(22px,3.4vw,44px);letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
+.ig:hover,.ig:focus-visible{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-skip-ink:none}
+.igrow span{color:var(--mute);font-size:13px}
+.bt b{font-weight:500}
+h1:hover,h2:hover,h3:hover,.bar b:hover,.hot,.blk:hover .bt b,.blk:focus-visible .bt b,.crumb button:hover,.tl button:hover,.vn button:hover,.info li button:hover,.info li button:focus-visible{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-skip-ink:none}
+/* phone: one case at a time, swipe sideways */
+.dots{display:none}
+@media(max-width:760px){
+ .row{height:auto;perspective:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:8px 0}
+ .row::-webkit-scrollbar{display:none}
+ .stk{position:static;width:auto;height:auto;display:flex;transform:none!important;transition:none}
+ .alb,.stk{--w:min(72vw,360px)}
+ .alb{position:relative;left:auto;top:auto;flex:0 0 100%;display:flex;justify-content:center;padding:34px 0 46px;transform:none!important;perspective:1100px;scroll-snap-align:center;scroll-snap-stop:always}
+ .stk.focus .alb:not(.on) .f,.stk.focus .alb:not(.on) .e{opacity:1}
+ .alb:hover,.alb:focus-within{--lift:0px}
+ .dots{display:flex;justify-content:center;gap:4px;margin-top:-8px}
+ .dots button{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+ .dots span{width:7px;height:7px;border-radius:50%;border:1px solid var(--ink);transition:background .3s,transform .3s}
+ .dots button.on span{background:var(--ink);transform:scale(1.15)}
+ .stage{min-height:0;gap:22px;padding-top:4px}
+}
+.cat,.vw,.bk{--bg:light-dark(#E8E8E6,#0d0d0d);--block:light-dark(#f1f1ef,#171717)}
+</style>
+<script>
+{
+const C=[
+ {id:"paracetamol",name:"PARACETAMOL//",style:"ascii",status:"Completed",real:true,cover:"p-cover",medium:"ASCII, cybercore, digital",
+  about:["It started with a pill. Something you take to stop the pain, then keep taking because the pain never really left.","Three pieces in ASCII and cybercore. A crush translated into machine language: a formula, a lower resolution, a bug I kept running on purpose."],
+  quote:"She was the cure. I was the side effect.",
+  groups:[{g:"Series",pieces:[
+   {t:"C8H9NO2",img:"p-c8",alts:["p-cover"],n:"The chemical formula for paracetamol. A whole person, reduced to what she does to me."},
+   {t:"Different Resolution",img:"p-res",n:"I saw her in 4K. She saw me in 144p."},
+   {t:"Prettiest Bug in the System",img:"p-bug",n:"Every system has an error. I named mine and refused to fix it."}]}]},
+ {id:"paracetamol-vol-2",name:"PARACETAMOL Vol. 2",style:"paper",status:"Completed, 2026",cover:"v2-cover",medium:"Cinematic posters, botanical scan, forensic document",collab:"@thesketchy_shan (Restricted Bagheecha)",
+  about:["The last year of school, shot like a movie. Two characters, the astronaut and Paracetamol, walking the same hallway toward different endings.","Some feelings come with a printed date. Hers said 31MAY27. I read it every day and still held the flower.","It opens on RESTRICTED BAGHEECHA, a garden I could see through the glass but never enter, and closes on LAST DOSE: the final pill, taken or not."],
+  quote:"Best before 31MAY27. I kept the flower anyway.",
+  groups:[
+   {g:"Series",pieces:[
+    {t:"RESTRICTED BAGHEECHA",img:"v2-bagh",credit:"with @thesketchy_shan",n:"Specimen 04. The astronaut curled up and falling, status unstable, dosage exceeded. Beside him a flower sealed in a box: Paracetamol detected. A garden he can see, and isn't allowed to touch."},
+    {t:"EXPIRY DATE",img:"v2-expiry",n:"She came boxed and labelled, stamped 31MAY27, the last day of school. The astronaut still follows, flower in hand, writing it all down."},
+    {t:"LAST DOSE",img:"v2-last",n:"Akhri dose, maybe. One capsule floating in an open sky over two flowers, under the same expiry date. Teri yaadon ka ek baagh bana bethe hein."}]}]},
+ {id:"psycosis",name:"PSYCOSIS.sys",mix:true,style:"disk",status:"Completed",real:true,cover:"ps-cover",medium:"Digital collage, interface graphics, Urdu type",
+  about:["Every piece in this series lives in the thin, disorienting space between 3am clarity and 3am collapse, when thoughts loop, reality blurs at the edges, and you can't tell if you're thinking clearly or completely losing the plot.","It isn't about glamorising the condition. It's about honouring how real and disorienting that state feels, using clinical language and cold, diagnostic visuals to hold something most people only ever call \"just anxiety\" or \"just overthinking\"."],
+  quote:"Sorry for existing.",
+  groups:[{g:"Series",pieces:[
+   {t:"MAAZRAT",img:"ps-maazrat",n:"معذرت, apology. Sorry for existing, repeated until the words stop meaning anything. A figure dissolving into blue static, a Kendrick song paused on the player, and a note about loving someone's favourite artist without ever becoming their favourite person."},
+   {t:"I MISS PEOPLE",img:"ps-miss",n:"I miss people I never met. Paracetamol, face hidden, walking a city at night while an upload stalls. The Urdu reads: I remember people I was never able to meet."}]}]},
+ {id:"starkid",name:"STAR KID//",mix:true,style:"disk",status:"June 30, 2026",real:true,cover:"sk-1",medium:"Digital poster, 3D scan, type",
+  about:["Made on his birthday, June 30. STAR KID// is the one collection that isn't about anyone else. No code names, no hidden faces, no Paracetamol. Just him.","A self-declaration in two pieces: the day it all started, and who he decided to be when another year began."],
+  quote:"So shut up when I talk, 'cause I'm the finest now.",
+  groups:[{g:"Series",pieces:[
+   {t:"STAR KID",img:"sk-1",n:"The birthday poster. Electric blue, red stars and a golden spiral, stamped with the day it all started: 30 June."},
+   {t:"FINEST",img:"sk-2",n:"A self-portrait rendered as a point-cloud scan, under dripping chrome type. Fuzool Mudasir // 30.06.26. So shut up when I talk, 'cause I'm the finest now."}]}]},
+ {id:"caterpillar",name:"CATERPILLAR'S EMOTIONAL CONFLICT",style:"disk",status:"2026",medium:"Mixed media, collage, print design",real:true,cover:"cover",diary:[{k:"d1",c:"#e6abe0"},{k:"d2",c:"#e7e2ae"},{k:"d3",c:"#76b363"},{k:"d4",c:"#c9323d"}],
+  about:["Every butterfly was a caterpillar first. Nobody talks about the part in between.","Eleven files across three local disks. Disk A is the fall: a crush that was never mine, and a crowd that changes hearts like clothes. Disk B is the denial: still clicking, certified healed by myself. Disk C is the return: back to the canvas, back to prayer, held by the two who never let go of the string.","Every face stays hidden. The people stay private. The feeling doesn't."],
+  quote:"Am I becoming what I used to fear?",
+  groups:[
+   {g:"LOCAL DISK (A:)",note:"The fall.",pieces:[
+    {t:"PRCTML (N-4)",img:"prctml",n:"Asleep in a bed of flowers, dreaming about someone who belonged to someone else. This is where the pain starts."},
+    {t:"AVERAGE TEENAGER",img:"avg",n:"Full armour. Loud colours. Scared of everything. Just an average teenager."},
+    {t:"EMOTIONALLY LOST",img:"lost",alts:["lost-b"],credit:"with Kaleem",n:"Two doors glowing. Neither one was mine. this user is emotionally lost."},
+    {t:"FAST FASHION HEARTS",img:"ffh",alts:["ffh-b","ffh-c","ffh-d"],n:"My circle changed hearts like clothes. New season, new person. Printed in four colourways, because nothing here lasts."}]},
+   {g:"LOCAL DISK (B:)",note:"The denial.",pieces:[
+    {t:"STILL CLICKING",img:"click",alts:["click-b"],n:"Session 06. I told everyone I was healing. Then I opened her profile again."},
+    {t:"Moved On (Self-certified)",img:"moved",alts:["moved-b","moved-c"],n:"Certificate of recovery. Issued by me. Approved by me. Witnessed by me. Nobody else signed."},
+    {t:"documents/NIMO.zip/",img:"nimo",alts:["nimo-b"],n:"Some files never finish extracting. Some feelings stay compressed."}]},
+   {g:"LOCAL DISK (C:)",note:"The return.",pieces:[
+    {t:"Back to the canvas",img:"canvas",alts:["canvas-b"],n:"Make it again. Make it by hand. When everything else fell apart, the canvas stayed."},
+    {t:"RAVEN & R-MN",img:"sisters",alts:["sisters-b"],n:"The elder sisters' interlude. Two hands on the string so I don't float away. ڈور مت چھوڑنا: don't let go."},
+    {t:"SAJDA",soon:true,n:"Forehead on the ground. The quietest file on the disk."},
+    {t:"Mirror, mirror? (Am I fast fashion now?)",soon:true,n:"The last file asks the hardest question."}]}]}
+];
+const IMG=(k,big)=>"art/hq/"+k+(big?"":"_m")+".webp";
+const ALL=[];
+C.forEach((c,ci)=>{c.ci=ci;c.list=[];c.groups.forEach(g=>g.pieces.forEach(p=>{p.c=c;p.g=g.g;p.ci=ci;p.k=c.list.length;c.list.push(p);ALL.push(p)}))});
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=s=>document.querySelector(s);
+
+/* ---------- placeholder art, one visual language per collection ---------- */
+const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return (h>>>0)%2147483646+1};
+const rng=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const F='"SF Pro Display",-apple-system,BlinkMacSystemFont,system-ui,sans-serif';
+const cache={};
+const coverSrc=(c,big)=>c.cover?IMG(c.cover,big):art(c.list[0],big?800:420,big?800:420,true);
+const src=(p,big)=>p.cover?coverSrc(p.c,big):p.img?IMG(p.img,big):art(p,big?900:480,big?1125:600);
+function art(p,w,h,cover){
+ const key=(cover?"cv:":"")+p.c.id+p.t+w+"x"+h;if(cache[key])return cache[key];
+ const cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d");const r=rng(hash(key));
+ const st=p.soon?"soon":p.c.style,title=cover?p.c.name:p.t;
+ if(st==="soon"){
+  x.fillStyle="#0e0e0e";x.fillRect(0,0,w,h);for(let i=0;i<w*h/40;i++){x.fillStyle="rgba(255,255,255,"+(r()*.06)+")";x.fillRect(r()*w,r()*h,1,1)}
+  x.strokeStyle="rgba(255,255,255,.25)";x.setLineDash([6,6]);x.strokeRect(w*.06,h*.06,w*.88,h*.88);x.setLineDash([]);
+  x.fillStyle="#f2f2f2";x.textBaseline="top";x.font="600 "+Math.round(w/14)+"px "+F;
+  const words=title.split(" "),lines=[];let ln="";words.forEach(wd=>{const t=ln?ln+" "+wd:wd;if(x.measureText(t).width>w*.78){lines.push(ln);ln=wd}else ln=t});lines.push(ln);
+  lines.forEach((l,i)=>x.fillText(l,w*.11,h*.11+i*w/12));
+  x.font=Math.round(w/30)+"px ui-monospace,Menlo,monospace";x.fillStyle="rgba(255,255,255,.55)";x.fillText(p.g,w*.11,h*.84);x.fillText("STATUS: NOT YET EXTRACTED",w*.11,h*.84+w/22);
+ }else if(st==="ascii"){
+  x.fillStyle="#040504";x.fillRect(0,0,w,h);
+  const fs=Math.round(w/52),cw=fs*.62,ang=r()*Math.PI,cx=w*(.35+r()*.3),cy=h*(.38+r()*.24),L=w*(.22+r()*.12),R=w*(.1+r()*.06);
+  const ch=" .:-=+*#%@";x.font=fs+"px ui-monospace,Menlo,monospace";x.textBaseline="top";
+  const val=(px,py)=>{const dx=px-cx,dy=py-cy,u=dx*Math.cos(ang)+dy*Math.sin(ang),v=-dx*Math.sin(ang)+dy*Math.cos(ang),q=Math.max(Math.abs(u)-L,0),d=Math.hypot(q,v)-R;return Math.max(0,Math.min(1,.55-d/(w*.18)))*(.75+.25*Math.sin(px*.05+py*.03))};
+  [["rgba(255,40,60,.5)",-2],["rgba(40,220,255,.5)",2],["#c8ffd2",0]].forEach(([col,o])=>{x.fillStyle=col;
+   for(let yy=0;yy<h;yy+=fs)for(let xx=0;xx<w;xx+=cw){const vv=val(xx,yy);if(vv<.04&&r()>.03)continue;x.fillText(ch[Math.min(9,Math.floor(vv*10+r()*1.4))],xx+o,yy)}});
+  x.fillStyle="#c8ffd2";x.font="600 "+Math.round(w/(cover?11:16))+"px "+F;x.fillText(title,w*.05,h*.05);
+  x.font=Math.round(w/34)+"px ui-monospace,Menlo,monospace";x.fillText("C8H9NO2 // 500MG // ONE-SIDED",w*.05,h*.93);
+ }else if(st==="paper"){
+  x.fillStyle="#ebe5d8";x.fillRect(0,0,w,h);
+  const step=Math.max(6,w/70),sx=w*(.3+r()*.4),sy=h*(.3+r()*.25),sr=w*(.28+r()*.12);
+  x.globalCompositeOperation="multiply";
+  [["#1f47d6",0],["#ee3b22",step*.4]].forEach(([col,o])=>{x.fillStyle=col;for(let yy=0;yy<h;yy+=step)for(let xx=0;xx<w;xx+=step){const d=Math.hypot(xx-sx-o,yy-sy-o)/sr;const v=Math.max(0,1-d)*(col==="#1f47d6"?1:.8);if(v>0){x.beginPath();x.arc(xx+o,yy+o,step*.5*Math.sqrt(v),0,7);x.fill()}}});
+  x.globalCompositeOperation="source-over";
+  const fx=w*(.6+r()*.2),fy=h*.36;x.strokeStyle="#111";x.lineWidth=Math.max(1.5,w/260);x.beginPath();x.moveTo(fx-w*.06,h*.98);x.bezierCurveTo(fx+w*.1,h*.75,fx-w*.12,h*.55,fx,fy);x.stroke();
+  for(let i=0;i<7;i++){const a=i/7*Math.PI*2;x.beginPath();x.ellipse(fx+Math.cos(a)*w*.035,fy+Math.sin(a)*w*.035,w*.03,w*.016,a,0,7);x.stroke()}
+  const ax=w*.22,ay=h*.72,ar=w*.075;x.fillStyle="#f6f3ec";x.beginPath();x.arc(ax,ay,ar,0,7);x.fill();x.stroke();x.fillStyle="#111";x.beginPath();x.ellipse(ax+ar*.18,ay,ar*.62,ar*.42,0,0,7);x.fill();
+  x.save();x.translate(w*.62,h*.82);x.rotate(-.12);x.strokeStyle="#d8261b";x.fillStyle="#d8261b";x.lineWidth=w/150;x.strokeRect(-w*.2,-h*.05,w*.4,h*.1);x.font="700 "+Math.round(w/16)+"px "+F;x.textAlign="center";x.textBaseline="middle";x.fillText("EXP 31MAY27",0,0);x.restore();
+  x.fillStyle="#111";x.font="600 "+Math.round(w/(cover?12:17))+"px "+F;x.textBaseline="top";x.fillText(title,w*.05,h*.05);
+  x.font="italic "+Math.round(w/30)+"px Georgia,serif";x.fillText(p.g==="RESTRICTED BAGHEECHA"?"specimen: do not touch":"dear diary, still following",w*.05,h*.05+w/12);
+  for(let i=0;i<w*h/90;i++){x.fillStyle="rgba(0,0,0,"+(r()*.08)+")";x.fillRect(r()*w,r()*h,1,1)}
+ }else{
+  const hue={"LOCAL DISK (A:)":["#1e2cff","#9fb0ff"],"LOCAL DISK (B:)":["#ff3b1f","#ffc2b3"],"LOCAL DISK (C:)":["#121212","#d9d9d9"]}[p.g]||["#121212","#d9d9d9"];
+  x.fillStyle=hue[0];x.fillRect(0,0,w,h);
+  const b=Math.max(8,w/34),fx=w*(.3+r()*.4),fy=h*(.45+r()*.1);
+  for(let yy=0;yy<h;yy+=b)for(let xx=0;xx<w;xx+=b){const d=Math.hypot((xx-fx)/w,(yy-fy)/h*1.3);const inFig=d<.22||(Math.abs(xx-fx)<w*.16&&yy>fy);if(inFig||r()<.04){x.globalAlpha=inFig?(.35+r()*.6):.25;x.fillStyle=r()<.5?hue[1]:"#fff";x.fillRect(xx,yy,b-1,b-1)}}
+  x.globalAlpha=1;x.fillStyle="#000";x.fillRect(fx-w*.13,fy-h*.04,w*.26,h*.055);
+  for(let yy=0;yy<h;yy+=3){x.fillStyle="rgba(0,0,0,.09)";x.fillRect(0,yy,w,1)}
+  const bar=h*.07;x.fillStyle="#f2f2f2";x.fillRect(0,0,w,bar);x.fillStyle="#111";x.font="600 "+Math.round(bar*.42)+"px "+F;x.textBaseline="middle";x.fillText(cover?"MY COMPUTER":p.g,w*.04,bar/2);
+  for(let i=0;i<3;i++){x.strokeStyle="#111";x.lineWidth=1.5;x.strokeRect(w*(.9-i*.06),bar*.3,bar*.4,bar*.4)}
+  x.fillStyle="#fff";x.textBaseline="bottom";x.font="600 "+Math.round(w/(cover?13:17))+"px "+F;
+  const words=title.split(" "),lines=[];let ln="";words.forEach(wd=>{const t=ln?ln+" "+wd:wd;if(x.measureText(t).width>w*.9){lines.push(ln);ln=wd}else ln=t});lines.push(ln);
+  lines.reverse().forEach((l,i)=>x.fillText(l,w*.04,h*.96-i*w/(cover?12:16)));
+ }
+ return cache[key]=cv.toDataURL("image/jpeg",.86);
+}
+
+
+/* ---------- home: 3D sleeves ---------- */
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const pieces=c=>c.list.filter(p=>!p.soon).length;
+const ORD=C.filter(c=>!c.mix).reverse();
+$("#stk").innerHTML=ORD.map(c=>`<div class="alb" data-id="${c.id}">
+ <button class="case" aria-label="Open ${esc(c.name)}"><div class="obj">
+  <div class="e er"></div><div class="e el"></div><div class="e et"></div><div class="e eb"></div>
+  <div class="f front"><div class="spine"></div><div class="ins"><img alt="" src="${coverSrc(c,true)}"></div>${c.id==="paracetamol"?`<div class="rate" aria-hidden="true"><div class="pic"><img alt="" src="art/hq/esrb.webp"><i class="tex"></i><i class="gl"></i></div><i class="flap"></i></div>`:""}<div class="sh"></div><div class="hinge"></div><div class="plas"></div><div class="glare"></div></div>
+ </div></button>
+ </div>`).join("");
+function layout(){const n=ORD.length,w=$("#stk").querySelector(".case").offsetWidth;document.querySelectorAll(".alb").forEach((a,i)=>{const k=i-(n-1)/2;a.style.setProperty("--az",(-k*w*.62).toFixed(1)+"px");a.style.setProperty("--ax",(k*w*.05).toFixed(1)+"px");a.style.setProperty("--ay",(-k*w*.04).toFixed(1)+"px");
+ /* cancel perspective shrink so every case reads the same size */
+ const ang=(innerWidth<=600?32:38)*Math.PI/180,zv=-k*w*.62*Math.cos(ang)+k*w*.05*Math.sin(ang);a.style.setProperty("--sc",((3200-zv)/3200).toFixed(4))})}
+layout();addEventListener("resize",layout);
+/* phone: the stack becomes a swipeable row of single cases */
+const mob=()=>matchMedia("(max-width:760px)").matches;
+$("#dots").innerHTML=ORD.map((c,i)=>`<button data-i="${i}" aria-label="${esc(c.name)}"><span></span></button>`).join("");
+$("#dots").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=document.querySelectorAll(".alb")[+b.dataset.i],row=$("#row");row.scrollTo({left:a.offsetLeft+a.offsetWidth/2-row.clientWidth/2,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+let rowRaf=0;
+function onRow(){rowRaf=0;if(!mob())return;const row=$("#row"),cx=row.scrollLeft+row.clientWidth/2;let best=null,bd=1e9;
+ document.querySelectorAll(".alb").forEach(a=>{const off=(a.offsetLeft+a.offsetWidth/2-cx)/row.clientWidth,s=a.style;
+  s.setProperty("--ry",(off*-34).toFixed(2)+"deg");s.setProperty("--rx","3deg");s.setProperty("--lx",(32-off*70).toFixed(1)+"%");s.setProperty("--ly","18%");
+  s.setProperty("--g",(42-off*90).toFixed(1)+"%");s.setProperty("--sx",(off*26).toFixed(1)+"px");s.setProperty("--sy","26px");
+  if(Math.abs(off)<bd){bd=Math.abs(off);best=a}});
+ best=best||document.querySelector(".alb");
+ if(best){const i=[...document.querySelectorAll(".alb")].indexOf(best);document.querySelectorAll("#dots button").forEach((d,k)=>d.classList.toggle("on",k===i));if(typeof setNow==="function")setNow(C.find(x=>x.id===best.dataset.id))}}
+$("#row").addEventListener("scroll",()=>{if(!rowRaf)rowRaf=requestAnimationFrame(onRow)},{passive:true});
+addEventListener("resize",()=>{if(mob())onRow()});
+const BLURB={
+ "paracetamol":["Chapter one. The first dose.","A crush written in code, because code was easier than saying it out loud."],
+ "paracetamol-vol-2":["Chapter two. The expiry date.","A farewell to a final school year: a crush with a label on it, and a garden I could only look at through the glass."],
+ "psycosis":["Interlude. 3am.","Clinical language and cold, diagnostic visuals for the hour when thoughts loop and you can't tell clarity from collapse. Not \"just overthinking\"."],
+ "caterpillar":["Chapter three. The metamorphosis.","A caterpillar falls for someone already taken, certifies himself healed, and finds his way back to the canvas and the prayer mat. Every face hidden. Every feeling real."]};
+const total=ORD.reduce((n,c)=>n+pieces(c),0),MIX=C.filter(c=>c.mix);
+let focusId=null;
+/* sound: each collection has its own track, faded in while its case is hovered */
+const TRACKS={"paracetamol":{t:"Sharmeeli, Frappe Ash & toorjo dey",src:"art/audio/paracetamol.mp3"},"paracetamol-vol-2":{t:"Pyar Encore, Nanku & Lambo Drive",src:"art/audio/paracetamol-vol-2.mp3"},"caterpillar":{t:"Count Me Out, Kendrick Lamar",src:"art/audio/caterpillar.mp3"}};
+let soundOn=false;try{soundOn=localStorage.getItem("fz-sound")==="on"}catch(e){}
+const AUD={},bad=new Set(),fades=new Map();
+function aud(id){if(!AUD[id]&&TRACKS[id]){const a=new Audio();a.src=TRACKS[id].src;a.loop=true;a.preload="none";a.volume=0;a.addEventListener("error",()=>{bad.add(id);paintSide()});AUD[id]=a}return AUD[id]}
+function fade(a,to,ms,done){cancelAnimationFrame(fades.get(a));const from=a.volume,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)fades.set(a,requestAnimationFrame(st));else done&&done()};fades.set(a,requestAnimationFrame(st))}
+function playFor(id){for(const k in AUD){if(k!==id){const a=AUD[k];if(!a.paused)fade(a,0,700,()=>a.pause())}}
+ if(!soundOn||!id||bad.has(id))return;const a=aud(id);if(!a)return;const p=a.play();if(p&&p.catch)p.catch(()=>{});fade(a,.85,1100)}
+function paintSide(){const el=$("#np");if(!el)return;const c=C.find(x=>x.id===focusId);
+ el.innerHTML=c&&TRACKS[c.id]?(bad.has(c.id)?`<span>Track not added yet</span>`:soundOn?`<i aria-hidden="true"><b></b><b></b><b></b></i><span>Now playing: ${esc(TRACKS[c.id].t)}</span>`:`<span>Sound off. Turn it on to hear ${esc(TRACKS[c.id].t)}</span>`):(soundOn?"<span>Hover a case to hear its track</span>":"<span>Turn sound on to hear each collection</span>")}
+function setSound(on){soundOn=on;try{localStorage.setItem("fz-sound",on?"on":"off")}catch(e){}$("#snd").textContent=on?"Sound on":"Sound off";$("#snd").setAttribute("aria-pressed",String(on));playFor(on?focusId:null);paintSide()}
+$("#snd").addEventListener("click",()=>setSound(!soundOn));
+/* the two text columns slide in to frame whichever case is in focus */
+function hug(c){const sl=$("#sl"),sr=$("#sr");
+ if(!c||innerWidth<=980){sl.style.setProperty("--dx","0px");sr.style.setProperty("--dx","0px");return}
+ const a=document.querySelector(`.alb[data-id="${c.id}"] .front`);if(!a)return;
+ const r=a.getBoundingClientRect(),st=$("#stage").getBoundingClientRect(),gap=Math.max(28,innerWidth*.025);
+ const g=parseFloat(getComputedStyle(sl).left)||20;
+ const lw=sl.offsetWidth,rw=sr.offsetWidth;
+ const lx=Math.max(0,(r.left-st.left)-gap-lw-g);
+ const rDefault=st.width-g-rw,rx=Math.min(0,(r.right-st.left)+gap-rDefault);
+ sl.style.setProperty("--dx",lx.toFixed(0)+"px");sr.style.setProperty("--dx",rx.toFixed(0)+"px")}
+addEventListener("resize",()=>hug(C.find(x=>x.id===focusId)));
+function setNow(c){
+ const id=c?c.id:null;if(id===focusId)return;focusId=id;
+ $("#stk").classList.toggle("focus",!!c);document.querySelectorAll(".alb").forEach(a=>a.classList.toggle("on",a.dataset.id===id));
+ document.querySelectorAll("#bgx div").forEach(d=>d.classList.toggle("on",d.dataset.id===id));playFor(id);
+ $("#sl").innerHTML=c?`<p class="k">About the collection</p>${BLURB[c.id].map(t=>`<p>${esc(t)}</p>`).join("")}<p class="k">${esc(c.quote)}</p>`
+  :`<p class="k">Fuzool's art gallery</p><p>Personal collections by Fuzool (Muhammad Mudasir Basit), self-taught visual artist from Hyderabad, Sindh.</p><p>The albums hang here. Shorter series live in Interludes.</p>`;
+ $("#sr").innerHTML=c?`<p class="k">Collection ${String(c.ci+1).padStart(2,"0")} of ${C.length}</p><h2 class="hot">${esc(c.name)}</h2><dl><dt>Pieces</dt><dd>${pieces(c)} on view${c.list.some(p=>p.soon)?`, ${c.list.filter(p=>p.soon).length} in the studio`:""}</dd><dt>Status</dt><dd>${esc(c.status)}</dd><dt>Medium</dt><dd>${esc(c.medium)}</dd></dl><p class="k" style="margin-top:14px">Click the case to open the catalog</p><p class="k np" id="np"></p>`
+  :`<p class="k">On the wall</p><h2>${ORD.length} albums</h2><dl><dt>Pieces</dt><dd>${total} on view</dd><dt>Interludes</dt><dd>${MIX.length} shorter series</dd></dl><p class="k" style="margin-top:14px">Hover a case to see it alone</p><p class="k np" id="np"></p>`;
+ paintSide();hug(c);
+ if(!reduce)[$("#sl"),$("#sr")].forEach(el=>el.animate([{opacity:0},{opacity:1}],{duration:350,easing:"ease-out"}));
+}
+document.querySelectorAll(".alb").forEach(a=>{const c=C.find(x=>x.id===a.dataset.id);a.addEventListener("pointerenter",()=>setNow(c));a.addEventListener("focusin",()=>setNow(c))});
+$("#row").addEventListener("pointerleave",()=>{if(!mob())setNow(null)});$("#row").addEventListener("focusout",e=>{if(!$("#row").contains(e.relatedTarget))setNow(null)});
+setNow(null);focusId=undefined;setNow(null);focusId=null;if(mob())onRow();$("#snd").textContent=soundOn?"Sound on":"Sound off";$("#snd").setAttribute("aria-pressed",String(soundOn));paintSide();
+/* grain: a fine noise tile at device resolution, so each speck is one screen pixel */
+{const g=$("#grain"),gx=g.getContext&&g.getContext("2d");if(gx){const dpr=Math.min(3,Math.max(1,Math.round(devicePixelRatio||1))),T=256;g.width=T;g.height=T;const im=gx.createImageData(T,T),d=im.data;
+ for(let i=0;i<d.length;i+=4){const r=Math.random();let v,al;
+  if(r<.16){v=Math.random()*50|0;al=26+Math.random()*44|0}        /* dense small dark specks */
+  else if(r<.24){v=255;al=18+Math.random()*30|0}                  /* a few light specks for depth */
+  else{v=Math.random()*255|0;al=Math.random()*9|0}                /* soft base noise */
+  d[i]=d[i+1]=d[i+2]=v;d[i+3]=al}
+ gx.putImageData(im,0,0);const url=g.toDataURL();gx.clearRect(0,0,T,T);g.width=g.height=1;
+ g.style.cssText=`width:100%;height:100%;background:url(${url}) repeat;background-size:${T/dpr}px ${T/dpr}px;image-rendering:pixelated`}}
+/* colour: spine tone and a full-page grainy gradient sampled from each cover */
+const HUES={};
+const P=(h,a,l=72,sat=70)=>`hsla(${Math.round(h)},${sat}%,${l}%,${a})`;
+const dark=()=>document.documentElement.dataset.theme==="dark"||(document.documentElement.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+function GRAD(a,b,c){const D=dark(),L=v=>D?v-48:v,S=D?55:70;
+ return `linear-gradient(to bottom,${D?"rgba(0,0,0,.35)":"rgba(255,255,255,.55)"} 0%,rgba(255,255,255,0) 36%),`+
+ `radial-gradient(70% 55% at 12% 16%,${P(a,.85,L(84),S)} 0%,${P(a,0,L(84),S)} 68%),`+
+ `radial-gradient(60% 55% at 90% 58%,${P(c,.75,L(74),S)} 0%,${P(c,0,L(74),S)} 66%),`+
+ `radial-gradient(80% 50% at 30% 100%,${P(b,.8,L(70),S)} 0%,${P(b,0,L(70),S)} 70%),`+
+ `linear-gradient(to bottom,${P(a,1,L(90),S)} 0%,${P(b,1,L(80),S)} 30%,${P(a,1,L(80),S)} 55%,${P(b,1,L(74),S)} 80%,${P(c,1,L(76),S)} 100%)`}
+const base=document.createElement("div");base.className="base";$("#bgx").appendChild(base);
+function paintBase(){const ids=ORD.map(c=>c.id).filter(i=>HUES[i]);if(!ids.length)return;const h=ids.map(i=>HUES[i][0]);base.style.background=GRAD(h[0],h[1]??HUES[ids[0]][1],h[2]??h[0])}
+const hueOf=([r,g,b])=>{const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return(h*60+360)%360};
+const soft=(c,k)=>c.map(v=>Math.round(v*k+255*(1-k)));
+document.querySelectorAll(".alb").forEach(a=>{const im=a.querySelector(".ins img"),id=a.dataset.id;const layer=document.createElement("div");layer.dataset.id=id;$("#bgx").appendChild(layer);
+ const go=()=>{try{const cv=document.createElement("canvas");cv.width=cv.height=16;const x=cv.getContext("2d");x.drawImage(im,0,0,16,16);const d=x.getImageData(0,0,16,16).data;const px=[];
+  for(let i=0;i<d.length;i+=4){const c=[d[i],d[i+1],d[i+2]],mx=Math.max(...c),mn=Math.min(...c);px.push({c,s:(mx-mn)*(mx/255)})}
+  px.sort((p,q)=>q.s-p.s);const c1=px[0].c,c2=(px.find(p=>Math.abs(((hueOf(p.c)-hueOf(c1)+540)%360)-180)>35&&p.s>px[0].s*.35)||px[Math.min(12,px.length-1)]).c;
+  a.style.setProperty("--sp",`rgb(${c1.join(",")})`);
+  const h1=hueOf(c1),h2=Math.abs(((hueOf(c2)-h1+540)%360)-180)>35?hueOf(c2):(h1+150)%360;
+  HUES[id]=[h1,h2];layer.style.background=GRAD(h1,h2,h2);paintBase();
+ }catch(e){}};im.complete&&im.naturalWidth?go():im.addEventListener("load",go)});
+$("#clist").innerHTML=C.map(c=>`<li><button data-id="${c.id}">${esc(c.name)}</button></li>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest(".alb .case,#clist button");if(!b)return;const id=b.dataset.id||b.closest(".alb").dataset.id;openC(id)});
+
+const albs=[...document.querySelectorAll(".alb")];
+let tx=innerWidth*.28,ty=innerHeight*.12,cx=tx,cy=ty,loop=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function light(){if(mob()){loop=0;return}
+ cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;
+ for(const a of albs){const r=a.querySelector(".case").getBoundingClientRect();if(!r.width)continue;
+  const mx=r.left+r.width/2,my=r.top+r.height/2,dx=(cx-mx)/Math.max(innerWidth,600),dy=(cy-my)/Math.max(innerHeight,500);
+  const near=Math.abs(cx-mx)<r.width*.75&&Math.abs(cy-my)<r.height*.75;
+  const ry=near?clamp((cx-mx)/r.width*14,-8,8):clamp(dx*10,-6,6),rx=near?clamp(-(cy-my)/r.height*12,-7,7):clamp(-dy*8,-5,5);
+  const s=a.style;s.setProperty("--ry",ry.toFixed(2)+"deg");s.setProperty("--rx",rx.toFixed(2)+"deg");
+  s.setProperty("--lx",clamp(50+dx*130,-10,110).toFixed(1)+"%");s.setProperty("--g",clamp(50+dx*160+dy*40,-20,120).toFixed(1)+"%");s.setProperty("--ly",clamp(50+dy*130,-10,110).toFixed(1)+"%");
+  s.setProperty("--sx",clamp(-dx*70,-40,40).toFixed(1)+"px");s.setProperty("--sy",clamp(22-dy*50,0,50).toFixed(1)+"px")}
+ loop=Math.abs(tx-cx)+Math.abs(ty-cy)>.5?requestAnimationFrame(light):0;
+}
+const kick=()=>{if(reduce){cx=tx;cy=ty;light();return}if(!loop)loop=requestAnimationFrame(light)};
+addEventListener("pointermove",e=>{if($("#cat").classList.contains("open")||mob())return;tx=e.clientX;ty=e.clientY;$("#stk").style.setProperty("--tx",(e.clientX/innerWidth-.5).toFixed(3));$("#stk").style.setProperty("--ty",(e.clientY/innerHeight-.5).toFixed(3));kick()},{passive:true});
+document.documentElement.addEventListener("pointerleave",()=>{tx=innerWidth*.28;ty=innerHeight*.12;kick()});
+addEventListener("resize",kick);
+light();
+/* loading screen: waits for the three covers and the fonts, then lifts away */
+{const L=$("#ld"),bar=L&&L.querySelector(".ln i"),t0=performance.now();
+ if(L){const imgs=[...document.querySelectorAll(".ins img")];let done=0,shown=0;const total=imgs.length+1;
+  const set=()=>{const v=done/total;bar.style.setProperty("--p",v.toFixed(3));L.setAttribute("aria-valuenow",Math.round(v*100))};
+  const tick=()=>{done++;set()};
+  const waits=imgs.map(im=>new Promise(r=>{if(im.complete&&im.naturalWidth)r();else{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true})}}).then(tick));
+  waits.push((document.fonts?document.fonts.ready:Promise.resolve()).then(tick));
+  const finish=()=>{if(shown)return;shown=1;done=total;set();setTimeout(()=>{L.classList.add("out");setTimeout(()=>L.remove(),1000)},Math.max(250,1300-(performance.now()-t0)))};
+  Promise.all(waits).then(finish);setTimeout(finish,7000)}
+}
+
+/* ---------- catalog ---------- */
+const cat=$("#cat");let cur=null,lastFocus=null;
+const blk=(p,i)=>p.soon?`<button class="blk" data-k="${p.k}"><div class="sq"><div class="txt"><b>${esc(p.t)}</b><span>${esc(p.g)}<br>In the studio</span></div></div><div class="bt"><b>${esc(p.t)}</b><span>Not yet released</span></div></button>`
+ :`<button class="blk" data-k="${p.k}"><div class="sq"><img alt="${esc(p.t)}" loading="lazy" decoding="async" src="${src(p)}"></div><div class="bt"><b>${esc(p.t)}</b><span>${esc(p.g)}${p.credit?" · "+esc(p.credit):""}</span></div></button>`;
+function render(c){
+ $("#cname").textContent=c.name;
+ const stand=c.list.some(p=>!p.img&&!p.soon);
+ $("#cin").innerHTML=`<div class="chead"><div><h1 id="ctitle">${esc(c.name)}</h1><button class="readme" id="readme">Read me (concept)</button><p class="meta">Fuzool (Muhammad Mudasir Basit) · ${pieces(c)} pieces${c.list.some(p=>p.soon)?" · "+c.list.filter(p=>p.soon).length+" in the studio":""} · ${esc(c.status)}<br>${esc(c.medium)}${c.collab?" · with "+esc(c.collab):""}</p></div>
+ <div class="desc">${c.about.map(t=>`<p>${esc(t)}</p>`).join("")}<p class="q">${esc(c.quote)}</p></div></div>
+ <div class="blocks">
+  <button class="blk" data-x="cover"><div class="sq"><img alt="${esc(c.name)} cover" src="${coverSrc(c)}"></div><div class="bt"><b>Cover</b><span>${esc(c.name)}</span></div></button>
+  ${stand?`<p class="stand">${c.list.some(p=>p.img)?"Some blocks below are stand-ins drawn in the collection's visual language until the real files go in.":"The blocks below are stand-ins drawn in the collection's visual language until the real files go in."}</p>`:""}
+  ${c.groups.map(g=>`<div class="gh"><b>${esc(g.g)}</b><span>${g.note?esc(g.note)+" · ":""}${g.pieces.length} ${g.pieces.length>1?"blocks":"block"}</span></div>${g.pieces.map(blk).join("")}`).join("")}
+ </div>`;
+}
+function openC(id){const c=C.find(x=>x.id===id);if(!c)return;if(cur!==c){cur=c;render(c);cat.scrollTop=0}
+ if(!cat.classList.contains("open")){lastFocus=document.activeElement;cat.classList.add("open");document.body.style.overflow="hidden";setTimeout(()=>$("#cclose").focus({preventScroll:true}),30)}
+ if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}
+function closeC(){cat.classList.remove("open");document.body.style.overflow="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+$("#cclose").onclick=closeC;$("#home").onclick=closeC;
+$("#cprev").onclick=()=>openC(C[(cur.ci+C.length-1)%C.length].id);
+$("#cnext").onclick=()=>openC(C[(cur.ci+1)%C.length].id);
+$("#cin").addEventListener("click",e=>{if(e.target.closest("#readme")){bookOpen(cur);return}const b=e.target.closest(".blk");if(!b)return;if(b.dataset.x==="diary")bookOpen(cur);else if(b.dataset.x)vOpenX(b.dataset.x);else vOpen(+b.dataset.k)});
+/* ---------- about page ---------- */
+const ab=$("#about");let abFocus=null;
+function openA(){if(il.classList.contains("open"))closeI(true);if(cat.classList.contains("open"))closeC();abFocus=document.activeElement;ab.scrollTop=0;ab.classList.add("open");document.body.style.overflow="hidden";if(location.hash!=="#about")history.replaceState(null,"","#about");setTimeout(()=>$("#aclose").focus({preventScroll:true}),30)}
+function closeA(keep){ab.classList.remove("open");if(!keep){document.body.style.overflow="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);abFocus&&abFocus.focus&&abFocus.focus({preventScroll:true})}}
+$("#aboutBtn").onclick=openA;$("#aclose").onclick=()=>closeA();$("#ahome").onclick=()=>closeA();
+$("#about").addEventListener("click",e=>{const a=e.target.closest('.toc a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)$("#about").scrollTo({top:t.offsetTop-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+/* ---------- read me: a wiki-style article for each collection ---------- */
+const WIKI={
+ "paracetamol":{type:"Digital art series",prev:null,next:"paracetamol-vol-2",track:"Sharmeeli, Frappe Ash & toorjo dey",
+  lead:"<b>PARACETAMOL//</b> is the first art collection by Fuzool (Muhammad Mudasir Basit). A three-piece digital series in ASCII and cybercore aesthetics, it deals with one-sided feelings and introduces the code name <i>Paracetamol</i>, a figure who returns in each of the artist's later collections.",
+  secs:[
+   ["Background","<p>The collection grew out of a crush that was never returned. Its title borrows the name of the most ordinary painkiller there is: something taken to dull a pain, then taken again because the pain never fully leaves. The person at the centre of the work is never shown or named. She exists only as the drug.</p>"],
+   ["Concept","<p><i>PARACETAMOL//</i> treats a feeling as if it were data. Each piece translates the same emotion into the language of a machine: a chemical formula, a drop in image resolution, a bug in a system. The approach lets the work stay personal while keeping its subject at a distance, a method the artist would carry into every collection that followed.</p>"],
+   ["Visual style","<p>The series is built from ASCII characters, glitched screens and saturated magenta and green, with heavy grain and chromatic separation. Text is used as image, and the title's double slash became the first of the artist's clinical, file-like naming conventions.</p>"],
+   ["Legacy","<p>The character of Paracetamol, and the astronaut who follows her, became the backbone of Fuzool's personal work. The story continues in <i>PARACETAMOL Vol. 2</i> and returns as the starting point of <i>Caterpillar's Emotional Conflict</i>.</p>"]]},
+ "paracetamol-vol-2":{type:"Poster series",prev:"paracetamol",next:"psycosis",track:"Pyar Encore, Nanku & Lambo Drive",
+  lead:"<b>PARACETAMOL Vol. 2</b> is a cinematic poster series by Fuzool (Muhammad Mudasir Basit) and the sequel to <i>PARACETAMOL//</i>. It follows two recurring characters, the astronaut and Paracetamol, through a final year of school, and was made as a farewell.",
+  secs:[
+   ["Background","<p>Where the first volume stayed inside a screen, the second steps into real time. The series documents the artist's last year of school, the crush that ran through it, and the knowledge that it would end on a fixed day. That date, 31MAY27, the last day of school before the summer break, is printed onto the work itself.</p>"],
+   ["Concept","<p>The posters are framed like stills from a film that was never made. Paracetamol appears boxed and labelled like a product with an expiry date, while the astronaut, the artist's stand-in, keeps following with a flower in his hand. Handwritten diary text runs across the images, turning each poster into a page of a private record.</p>"],
+   ["Restricted Bagheecha and Last Dose","<p>The collection opens with <i>RESTRICTED BAGHEECHA</i>, made in collaboration with @thesketchy_shan. Styled as a botanical lab report, it files the astronaut as Specimen 04, unstable and over his dosage, beside a flower sealed behind glass. It closes with <i>LAST DOSE</i>, a single capsule floating over two flowers under the same expiry date. The series is about emotional suppression: wanting something in plain sight and keeping your hands to yourself.</p>"],
+   ["Visual style","<p>Halftone grain, VHS texture, duotone colour and stamped, document-like typography. The palette shifts from the first volume's screen colours toward print: pinks, purples and acid yellow on paper.</p>"]]},
+ "psycosis":{type:"Digital art series",prev:"paracetamol-vol-2",next:"caterpillar",track:"",
+  lead:"<b>PSYCOSIS.sys</b> is a two-piece digital art series by Fuzool (Muhammad Mudasir Basit). It is set in the space between 3am clarity and 3am collapse, and uses clinical language and diagnostic, operating-system visuals to describe a state most people dismiss as \"just anxiety\" or \"just overthinking\".",
+  secs:[
+   ["Concept","<p>Every piece lives in that thin, disorienting hour when thoughts loop, reality blurs at the edges, and it becomes impossible to tell whether you are thinking clearly or completely losing the plot. The series is careful not to glamorise the condition. Its aim is to honour how real that state feels from the inside.</p><p>The title frames the mind as a system file: something running in the background, logging errors, refusing to close.</p>"],
+   ["Visual style","<p>The cover borrows the layout of an encyclopedia entry, as if the feeling had to be looked up to be believed. The pieces are built from desktop interface fragments: file icons, upload dialogs, a media player, timestamps and detection boxes, set against flat duotone blue and acid yellow or grainy night photography. Urdu text carries the most direct lines in both works.</p>"],
+   ["Pieces","<p><i>MAAZRAT</i> (Urdu for apology) repeats the phrase \"sorry for existing\" across the frame until it stops reading as words. <i>I MISS PEOPLE</i> pairs a hidden-faced figure in a night city with the line \"I miss people I never met\", and an Urdu verse about remembering people one was never able to meet.</p>"]]},
+ "starkid":{type:"Birthday series",prev:null,next:null,track:"",
+  lead:"<b>STAR KID//</b> is a two-piece birthday series by Fuzool (Muhammad Mudasir Basit), made on 30 June 2026. Unlike the rest of his work, it is about no one but himself: a self-declaration rather than a story about someone else.",
+  secs:[
+   ["Background","<p>Most of Fuzool's collections are built around other people, hidden behind code names and covered faces. <i>STAR KID//</i> is the exception. Made on his birthday, it turns the camera around and treats the artist himself as the subject, with his name and the date printed openly on the work.</p>"],
+   ["Concept","<p>The series reads like a statement released on a birthday: a poster marking the day it all began, followed by a portrait of who he has decided to be. The tone is confident on purpose. After collections about wanting, waiting and losing, this one is about claiming space.</p>"],
+   ["Visual style","<p>The first piece uses loud electric blue, red stars and fine golden-ratio linework under heavy yellow type. The second shifts to black, rendering the artist as a point-cloud scan, like data on a screen, beneath dripping chrome lettering and a small file icon labelled STARKID.</p>"]]},
+ "caterpillar":{type:"Art collection",prev:"psycosis",next:null,track:"Count Me Out, Kendrick Lamar",
+  lead:"<b>Caterpillar's Emotional Conflict</b> is a 2026 art collection by Fuzool (Muhammad Mudasir Basit). Structured like an album across three \"local disks\", it follows a caterpillar, the artist's stand-in, from a crush that was never his, through denial, and back to faith, work and friendship. It closes on a single question: is he becoming what he used to fear?",
+  secs:[
+   ["Background","<p>The story was written by hand in a notebook, beginning on 2 October 2026, before any artwork existed. The pages are reproduced below. The title rests on a simple idea: every butterfly was a caterpillar first, and nobody talks about the part in between.</p>"],
+   ["Synopsis","<p>It begins when Fuzool meets Paracetamol, who belongs to someone else. Trying to move on like an average teenager, he turns to Fanta, a choice that only deepens the confusion. Around him, his friend circle changes partners like clothes, which feels wrong and leaves him more frustrated.</p><p>He then meets a new girl and they become good friends, but Paracetamol is still on his mind. Convincing himself he has moved on, he tells Nimo how he feels. She only wants friendship. Shaken, he seeks guidance from Allah and decides to focus on his art and real work instead of romantic obsession. Two friends, Raven and R-MN, guide him through it like elder sisters. The story ends on its question, written in the margin and boxed beside the title.</p>"],
+   ["Structure","<p>The pieces are filed across three disks that act as acts. <b>Local Disk (A)</b> is the fall, <b>Local Disk (B)</b> is the denial and <b>Local Disk (C)</b> is the return. Titles read like file names and system messages, from <i>FAST FASHION HEARTS</i> to <i>documents/NIMO.zip/</i>.</p>"],
+   ["Characters","<p>Every person in the collection appears under a code name, and every face is hidden in a different way: Paracetamol behind a naqab, the narrator behind an astronaut's helmet, others behind shadow, a pixel censor or a blank label. The people stay private. The feeling doesn't.</p>"],
+   ["Visual style","<p>Photographic collage under crumpled plastic, warm film grain, interface graphics and Urdu type. The official cover shows the astronaut standing in tall grass at night beside a small fire, with the three disks listed like a tracklist.</p>"]]}
+};
+const wName=id=>{const c=C.find(x=>x.id===id);return c?c.name:""};
+function wikiFor(c){const w=WIKI[c.id];if(!w)return"";
+ const ids=["background","concept"];
+ const secs=[...w.secs.map(([h,b])=>[h,b])];
+ if(c.diary)secs.splice(1,0,["Notebook",`<p>The four handwritten pages the story was first written on. Swipe, use the arrows, or click the dots.</p><div class="wcar"><div class="desk" id="desk">${c.diary.map((p,i)=>`<div class="pg"><img alt="Notebook page ${i+1} of ${c.diary.length}" loading="lazy" src="art/hq/${p.k}.webp"></div>`).join("")}</div><div class="wcn"><button id="bkp">Prev</button><span id="bkn"></span><button id="bkx">Next</button></div><div class="bkdots" id="bkdots">${c.diary.map((p,i)=>`<button data-i="${i}" aria-label="Page ${i+1}"><span></span></button>`).join("")}</div></div>`]);
+ secs.push(["Works",c.groups.map(g=>`<p class="wgh"><b>${esc(g.g)}</b>${g.note?" · "+esc(g.note):""}</p><ol class="works">${g.pieces.map(p=>`<li><i>${esc(p.t)}</i>${p.soon?" (in the studio)":""}${p.credit?" ("+esc(p.credit)+")":""}</li>`).join("")}</ol>`).join("")]);
+ if(w.track)secs.push(["Soundtrack",`<p>On the gallery, hovering this collection with sound on plays <i>${esc(w.track)}</i>.</p>`]);
+ const slug=h=>"w-"+c.id+"-"+h.toLowerCase().replace(/[^a-z]+/g,"-");
+ return `<div class="g abw"><article class="wiki">
+ <header class="wh"><h1>${esc(c.name)}</h1><p class="from">From Fuzool's art gallery</p></header>
+ <div class="wgrid"><div class="wbody"><p class="lead">${w.lead}</p>
+ <nav class="toc" aria-label="Contents"><b>Contents</b><ol>${secs.map(([h])=>`<li><a href="#${slug(h)}">${esc(h)}</a></li>`).join("")}</ol></nav>
+ ${secs.map(([h,b])=>`<h2 id="${slug(h)}">${esc(h)}</h2>${b}`).join("")}
+ </div><aside class="ibox" aria-label="Summary"><p class="it">${esc(c.name)}</p><img class="icov" alt="${esc(c.name)} cover" src="${coverSrc(c,true)}">
+ <dl><dt>Artist</dt><dd>Fuzool</dd><dt>Type</dt><dd>${esc(w.type)}</dd><dt>Medium</dt><dd>${esc(c.medium)}</dd><dt>Pieces</dt><dd>${pieces(c)}${c.list.some(p=>p.soon)?` (+${c.list.filter(p=>p.soon).length} in the studio)`:""}</dd><dt>Status</dt><dd>${esc(c.status)}</dd>${c.collab?`<dt>With</dt><dd>${esc(c.collab)}</dd>`:""}${w.track?`<dt>Soundtrack</dt><dd>${esc(w.track)}</dd>`:""}${w.prev?`<dt>Preceded by</dt><dd><button class="wl2" data-go="${w.prev}">${esc(wName(w.prev))}</button></dd>`:""}${w.next?`<dt>Followed by</dt><dd><button class="wl2" data-go="${w.next}">${esc(wName(w.next))}</button></dd>`:""}</dl></aside></div></article></div>`}
+const bk=$("#bk");let bkPages=[],bkAt=0;
+const desk=()=>$("#desk");
+function bkMark(){const n=bkPages.length;if(!n||!$("#bkn"))return;$("#bkn").textContent=`${bkAt+1} / ${n}`;$("#bkp").disabled=bkAt===0;$("#bkx").disabled=bkAt===n-1;document.querySelectorAll("#bkdots button").forEach((d,i)=>d.classList.toggle("on",i===bkAt))}
+function bkGoTo(i){const d=desk();if(!d)return;bkAt=Math.max(0,Math.min(bkPages.length-1,i));d.scrollTo({left:bkAt*d.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});bkMark()}
+function bookOpen(c){bkPages=c.diary||[];bkAt=0;$("#bkt").textContent="Read me · "+c.name;$("#bkin").innerHTML=wikiFor(c);$("#bkin").scrollTop=0;bk.classList.add("open");
+ const d=desk();if(d){let r=0;d.addEventListener("scroll",()=>{if(r)return;r=requestAnimationFrame(()=>{r=0;const i=Math.round(d.scrollLeft/Math.max(1,d.clientWidth));if(i!==bkAt){bkAt=i;bkMark()}})},{passive:true})}
+ bkMark();$("#bkq").focus({preventScroll:true})}
+$("#bkin").addEventListener("click",e=>{const t=e.target;
+ const a=t.closest(".toc a");if(a){e.preventDefault();const el=document.getElementById(a.getAttribute("href").slice(1));if(el)$("#bkin").scrollTo({top:el.offsetTop-20,behavior:"smooth"});return}
+ const g=t.closest("[data-go]");if(g){const c=C.find(x=>x.id===g.dataset.go);if(c){openC(c.id);bookOpen(c)}return}
+ if(t.closest("#bkp"))bkGoTo(bkAt-1);else if(t.closest("#bkx"))bkGoTo(bkAt+1);else{const b=t.closest("#bkdots button");if(b)bkGoTo(+b.dataset.i)}});
+$("#bkq").onclick=()=>bk.classList.remove("open");
+addEventListener("keydown",e=>{if(!bk.classList.contains("open"))return;e.stopImmediatePropagation();if(e.key==="ArrowRight")bkGoTo(bkAt+1);if(e.key==="ArrowLeft")bkGoTo(bkAt-1);if(e.key==="Escape")bk.classList.remove("open")},true);
+/* ---------- interludes: the shorter series ---------- */
+const il=$("#intl");let ilFocus=null;
+$("#tapes").innerHTML=C.filter(c=>c.mix).map(c=>`<button class="itile tape" data-id="${c.id}" aria-label="Open ${esc(c.name)}"><span class="ic"><img alt="${esc(c.name)} cover" loading="lazy" src="${coverSrc(c)}"></span><span class="tcap"><b>${esc(c.name)}</b><span>${pieces(c)} pieces · ${esc(c.status)}</span></span></button>`).join("");
+$("#tapes").addEventListener("click",e=>{const b=e.target.closest(".tape");if(!b)return;closeI(true);openC(b.dataset.id)});
+$("#tapes").addEventListener("pointerover",e=>{const b=e.target.closest(".tape");if(b&&typeof playFor==="function")playFor(b.dataset.id)});
+$("#tapes").addEventListener("pointerleave",()=>{if(typeof playFor==="function")playFor(null)});
+function openI(){if(cat.classList.contains("open"))closeC();if(ab.classList.contains("open"))closeA(true);ilFocus=document.activeElement;il.scrollTop=0;il.classList.add("open");document.body.style.overflow="hidden";if(location.hash!=="#interludes")history.replaceState(null,"","#interludes");setTimeout(()=>$("#iclose").focus({preventScroll:true}),30)}
+function closeI(keep){il.classList.remove("open");if(typeof playFor==="function")playFor(null);if(!keep){document.body.style.overflow="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);ilFocus&&ilFocus.focus&&ilFocus.focus({preventScroll:true})}}
+$("#intBtn").onclick=openI;$("#iclose").onclick=()=>closeI();$("#ihome").onclick=()=>closeI();
+const fromHash=()=>{const id=location.hash.slice(1);if(id==="interludes"){openI();return}if(id==="about")openA();else if(C.some(c=>c.id===id)){closeA(true);openC(id)}else{if(cat.classList.contains("open")&&!id)closeC();if(ab.classList.contains("open")&&!id)closeA()}};
+addEventListener("hashchange",fromHash);
+
+/* ---------- viewer ---------- */
+const vw=$("#vw");let vk=0,ve=0,vtok=0;
+const dec=im=>(im.decode?im.decode():Promise.resolve()).catch(()=>{});
+function setImg(mid,full){const im=$("#vimg"),t=++vtok;im.src=mid;if(full&&full!==mid){const b=new Image();b.src=full;dec(b).then(()=>{if(t===vtok)im.src=full})}}
+function vShow(){const p=cur.list[vk],eds=p.img?[p.img,...(p.alts||[])]:[];
+ if(eds.length)setImg(IMG(eds[ve]),IMG(eds[ve],true));else setImg(src(p,true));
+ $("#vimg").alt=p.t;$("#vt").textContent=p.t;$("#vc").textContent=cur.name+" · "+(vk+1)+" of "+cur.list.length;
+ $("#vn").textContent=p.soon?"In the studio. Not released yet.":(p.n||"");$("#vg").textContent=p.g+(p.credit?" · "+p.credit:"")+(eds.length>1?" · Edition "+(ve+1)+" of "+eds.length:"");
+ $("#ve").innerHTML=eds.length>1?eds.map((k,i)=>`<button class="${i===ve?"on":""}" data-e="${i}" aria-label="Edition ${i+1}"><img alt="" src="${IMG(k)}"></button>`).join(""):"";
+ $("#vp").hidden=$("#vx").hidden=false}
+function vOpen(k){vk=k;ve=0;vShow();vw.classList.add("open");$("#vq").focus({preventScroll:true})}
+function vOpenX(){const c=cur;setImg(coverSrc(c),coverSrc(c,true));$("#vimg").alt=c.name+" cover";$("#vt").textContent="Cover";$("#vc").textContent=c.name;$("#vn").textContent="Official collection cover.";$("#vg").textContent="";$("#ve").innerHTML="";$("#vp").hidden=$("#vx").hidden=true;vw.classList.add("open");$("#vq").focus({preventScroll:true})}
+const vClose=()=>vw.classList.remove("open");
+$("#ve").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ve=+b.dataset.e;vShow()}});
+$("#vp").onclick=()=>{vk=(vk+cur.list.length-1)%cur.list.length;ve=0;vShow()};
+$("#vx").onclick=()=>{vk=(vk+1)%cur.list.length;ve=0;vShow()};
+$("#vq").onclick=vClose;$(".vf").addEventListener("click",e=>{if(e.target.classList.contains("vf"))vClose()});
+addEventListener("keydown",e=>{
+ if(vw.classList.contains("open")){if(e.key==="Escape")vClose();if(!$("#vx").hidden){if(e.key==="ArrowRight")$("#vx").click();if(e.key==="ArrowLeft")$("#vp").click()}return}
+ if(il.classList.contains("open")&&e.key==="Escape"&&!cat.classList.contains("open")){closeI();return}
+ if(ab.classList.contains("open")&&e.key==="Escape"){closeA();return}
+ if(cat.classList.contains("open")&&e.key==="Escape")closeC();
+});
+fromHash();
+}
+</script>
+</body>
+</html>
