@@ -68,6 +68,7 @@ body.home{background:transparent}
 .bgx,.grain{position:fixed;inset:0;z-index:-1;pointer-events:none}
 .bgx div{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .bgx div.on,.bgx div.base{opacity:1}
+.bgx div.base{filter:saturate(.62) brightness(1.08)}
 .grain{opacity:1}
 .stage{min-height:calc(100svh - 120px);display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,56px);padding-block:24px 40px}
 .row{position:relative;height:clamp(420px,68svh,760px);perspective:3200px;perspective-origin:50% 40%}
