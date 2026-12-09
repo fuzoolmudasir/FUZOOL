@@ -156,6 +156,7 @@ body.home{background:transparent}
   <div class="c2"><h2>About</h2><p>Personal art collections by Fuzool (Muhammad Mudasir Basit), a self-taught visual artist. Three chapters of one feeling: the first dose, the expiry date, the metamorphosis.</p></div>
   <div><h2>Collections</h2><ul id="clist"></ul></div>
   <div><h2>Studio</h2><p>Fuzool Studio<br>Hyderabad, Sindh, Pakistan<br>© 2026</p></div>
+  <div class="contact"><h2>Contact</h2><p>For commissions, collaborations or just to say something:</p><a class="mail" href="mailto:fuzoolmudasir@gmail.com">fuzoolmudasir@gmail.com</a></div>
   <div class="igrow"><h2>Instagram</h2><a class="ig" href="https://www.instagram.com/fuzoolmudasir/" target="_blank" rel="noopener">@fuzoolmudasir</a><span>Follow the work as it's made</span></div>
 </footer>
 
@@ -414,6 +415,10 @@ h1:hover,h2:hover,h3:hover,.bar b:hover,.hot,.blk:hover .bt b,.blk:focus-visible
  .bar .mid button,#snd{min-height:28px}
  .ctop{font-size:11.5px;gap:10px}.ctop .crumb{gap:4px}.ctop .tl{gap:14px}
 }
+.info{grid-template-columns:repeat(5,minmax(0,1fr))}
+.contact a.mail{display:inline-block;margin-top:6px;color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.contact a.mail:hover,.contact a.mail:focus-visible{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+@media(max-width:760px){.info{grid-template-columns:1fr 1fr}.contact{grid-column:1/-1}}
 </style>
 <script>
 {
