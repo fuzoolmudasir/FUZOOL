@@ -317,7 +317,7 @@ body.home{background:transparent}
   <div class="ctop g"><nav class="crumb"><button id="ihome">Fuzool</button><span>/</span><b>Interludes</b></nav>
   <div class="tl"><button id="iclose">Close</button></div></div>
   <div class="g ilw">
-   <header class="ilh"><h1 id="ititle">Interludes</h1><p>The short series between the albums. Fewer pieces, same feeling. Click a cover to open it.</p></header>
+   <header class="ilh"><h1 id="ititle">Interludes</h1><p>The short series between the collections. Fewer pieces, same feeling. Click a cover to open it.</p></header>
    <div class="tapes" id="tapes"></div>
   </div>
 </section>
@@ -352,11 +352,11 @@ body.home{background:transparent}
     <header class="wh"><h1 id="atitle">Muhammad Mudasir Basit</h1><p class="from">From Fuzool's art gallery</p></header>
     <div class="wgrid">
      <div class="wbody">
-      <p class="lead"><b>Muhammad Mudasir Basit</b>, known as <b>Fuzool</b>, is a self-taught visual artist and graphic designer from Hyderabad, Sindh, Pakistan. He is known for narrative art collections built like music albums, including <i>PARACETAMOL//</i>, <i>PARACETAMOL Vol. 2</i> and <i>Caterpillar's Emotional Conflict</i>.</p>
+      <p class="lead"><b>Muhammad Mudasir Basit</b>, known as <b>Fuzool</b>, is a self-taught visual artist and graphic designer from Hyderabad, Sindh, Pakistan. He is known for narrative art collections staged like full bodies of work, including <i>PARACETAMOL//</i>, <i>PARACETAMOL Vol. 2</i> and <i>Caterpillar's Emotional Conflict</i>.</p>
       <nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#w-practice">Practice</a></li><li><a href="#w-style">Visual style</a></li><li><a href="#w-influences">Influences</a></li><li><a href="#w-career">Career</a></li><li><a href="#w-works">Collections</a></li><li><a href="#w-links">External links</a></li></ol></nav>
 
       <h2 id="w-practice">Practice</h2>
-      <p>Fuzool works without formal art training, learning by making, posting and making again. Each collection begins as a written story in a notebook, taken from something that happened in his own life. The story is then broken into chapters, disks and tracks, much like an album, with intros, interludes and a closing piece that asks a question rather than answering one.</p>
+      <p>Fuzool works without formal art training, learning by making, posting and making again. Each collection begins as a written story in a notebook, taken from something that happened in his own life. The story is then broken into chapters, disks and tracks, much like a complete release, with openings, interludes and a closing piece that asks a question rather than answering one.</p>
       <p>The people in his work appear under code names such as Paracetamol, Raven and R-MN, and their faces are always hidden, each in a different way: a naqab, a helmet, shadow, a pixel censor or a blank label. In his words, the people stay private, but the feeling doesn't.</p>
 
       <h2 id="w-style">Visual style</h2>
@@ -740,9 +740,9 @@ function setNow(c){
  $("#stk").classList.toggle("focus",!!c);document.querySelectorAll(".alb").forEach(a=>a.classList.toggle("on",a.dataset.id===id));
  document.querySelectorAll("#bgx div").forEach(d=>d.classList.toggle("on",d.dataset.id===id));playFor(id);
  $("#sl").innerHTML=c?`<p class="k">About the collection</p>${BLURB[c.id].map(t=>`<p>${esc(t)}</p>`).join("")}<p class="k">${esc(c.quote)}</p>`
-  :`<p class="k">Fuzool's art gallery</p><p>Personal collections by Fuzool (Muhammad Mudasir Basit), self-taught visual artist from Hyderabad, Sindh.</p><p>The albums hang here. Shorter series live in Interludes.</p>`;
+  :`<p class="k">Fuzool's art gallery</p><p>Personal collections by Fuzool (Muhammad Mudasir Basit), self-taught visual artist from Hyderabad, Sindh.</p><p>The collections hang here. Shorter series live in Interludes.</p>`;
  $("#sr").innerHTML=c?`<p class="k">Collection ${String(c.ci+1).padStart(2,"0")} of ${C.length}</p><h2 class="hot">${esc(c.name)}</h2><dl><dt>Pieces</dt><dd>${pieces(c)} on view${c.list.some(p=>p.soon)?`, ${c.list.filter(p=>p.soon).length} in the studio`:""}</dd><dt>Status</dt><dd>${esc(c.status)}</dd><dt>Medium</dt><dd>${esc(c.medium)}</dd></dl><p class="k" style="margin-top:14px">Click the case to open the catalog</p><p class="k np" id="np"></p>`
-  :`<p class="k">On the wall</p><h2>${ORD.length} albums</h2><dl><dt>Pieces</dt><dd>${total} on view</dd><dt>Interludes</dt><dd>${MIX.length} shorter series</dd></dl><p class="k" style="margin-top:14px">Hover a case to see it alone</p><p class="k np" id="np"></p>`;
+  :`<p class="k">On the wall</p><h2>${ORD.length} collections</h2><dl><dt>Pieces</dt><dd>${total} on view</dd><dt>Interludes</dt><dd>${MIX.length} shorter series</dd></dl><p class="k" style="margin-top:14px">Hover a case to see it alone</p><p class="k np" id="np"></p>`;
  paintSide();hug(c);
  if(!reduce)[$("#sl"),$("#sr")].forEach(el=>el.animate([{opacity:0},{opacity:1}],{duration:350,easing:"ease-out"}));
 }
@@ -878,7 +878,7 @@ const WIKI={
    ["Concept","<p>The series reads like a statement released on a birthday. <i>BACHPAN SE LEGIT</i> looks back at the child who dreamed of becoming a software engineer, got stuck on an HTML file that wouldn't load, and turned to stickers and billboards instead. <i>FINEST</i> answers it with a portrait of who he has decided to be. The tone is confident on purpose. After collections about wanting, waiting and losing, this one is about claiming space.</p>"],
    ["Visual style","<p>The cover uses loud electric blue, red stars and fine golden-ratio linework under heavy yellow type. <i>BACHPAN SE LEGIT</i> is a high-contrast yellow and black photocopy of a childhood photo under crumpled plastic, framed in red, with a desktop file icon and a mouse cursor. <i>FINEST</i> shifts to black, rendering the artist as a point-cloud scan beneath dripping chrome lettering.</p>"]]},
  "caterpillar":{type:"Art collection",prev:"psycosis",next:null,track:"Count Me Out, Kendrick Lamar",
-  lead:"<b>Caterpillar's Emotional Conflict</b> is a 2026 art collection by Fuzool (Muhammad Mudasir Basit). Structured like an album across three \"local disks\", it follows a caterpillar, the artist's stand-in, from a crush that was never his, through denial, and back to faith, work and friendship. It closes on a single question: is he becoming what he used to fear?",
+  lead:"<b>Caterpillar's Emotional Conflict</b> is a 2026 art collection by Fuzool (Muhammad Mudasir Basit). Structured across three \"local disks\", it follows a caterpillar, the artist's stand-in, from a crush that was never his, through denial, and back to faith, work and friendship. It closes on a single question: is he becoming what he used to fear?",
   secs:[
    ["Background","<p>The story was written by hand in a notebook, beginning on 2 October 2026, before any artwork existed. The pages are reproduced below. The title rests on a simple idea: every butterfly was a caterpillar first, and nobody talks about the part in between.</p>"],
    ["Synopsis","<p>It begins when Fuzool meets Paracetamol, who belongs to someone else. Trying to move on like an average teenager, he turns to Fanta, a choice that only deepens the confusion. Around him, his friend circle changes partners like clothes, which feels wrong and leaves him more frustrated.</p><p>He then meets a new girl and they become good friends, but Paracetamol is still on his mind. Convincing himself he has moved on, he tells Nimo how he feels. She only wants friendship. Shaken, he seeks guidance from Allah and decides to focus on his art and real work instead of romantic obsession. Two friends, Raven and R-MN, guide him through it like elder sisters. The story ends on its question, written in the margin and boxed beside the title.</p>"],
