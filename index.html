@@ -153,7 +153,7 @@ img{max-width:100%;display:block}
 <path d="M506.633 110.38C513.822 77.2103 543.237 136.806 512.523 123.032C507.647 120.844 505.654 115.452 506.633 110.38Z" fill="white" stroke-width="0.6" stroke-miterlimit="10" stroke="black"/>
 <path d="M506.419 112.355C504.711 147.269 548.433 96.9271 515.085 102.105C509.925 102.906 506.615 107.284 506.419 112.355Z" fill="white" stroke-width="0.6" stroke-miterlimit="10" stroke="black"/>
 <path d="M150.005 203.112L90.7837 305.256C87.9721 310.475 84.5139 314.266 80.4092 316.627C76.3045 318.987 72.4252 320.037 68.7712 319.776C60.2534 319.195 53.7167 313.4 49.1611 302.391L13.3754 214.964L75.6935 219.252L93.6665 263.17L105.482 242.546L7.25391 1.28125L69.572 5.56985L150.005 203.112ZM293.593 75.3263C304.152 76.0499 313.862 87.0591 322.724 108.354L367.389 218.06L419.351 221.637L417.909 242.777L376.287 239.912L385.184 261.765C384.472 266.296 383.423 269.766 382.035 272.175C378.286 279.138 371.945 282.312 363.012 281.695L186.236 269.541L198.248 248.917L322.884 257.476L313.986 235.624L220.402 229.2C212.288 228.642 206.511 224.703 203.07 217.384C202.738 216.245 202.376 214.554 201.985 212.312C201.593 210.058 201.32 208.166 201.166 206.636L260.406 104.065C271.569 84.1467 282.632 74.567 293.593 75.3263ZM482.79 153.304L628.317 163.305C636.432 163.862 642.423 165.737 646.29 168.928C650.146 172.107 654.019 178.063 657.911 186.794L679.371 239.503L720.976 242.368L719.517 263.508L418.105 242.795L419.564 221.637L450.812 223.79L415.044 135.936L477.362 140.225L482.79 153.304ZM813.884 110.044C821.192 110.554 827.26 114.303 832.088 121.291C834.046 124.482 837.599 132.086 842.747 144.104L887.413 253.81C886.689 258.342 885.633 261.806 884.245 264.202C880.52 271.036 874.191 274.144 865.258 273.527L719.73 263.526L721.172 242.386L780.429 139.815C786.906 128.735 791.468 121.759 794.114 118.888C799.986 112.494 806.576 109.546 813.884 110.044ZM777.529 182.114L804.399 248.098L825.095 249.522L789.327 161.668L777.529 182.114ZM257.505 146.364L284.18 212.33L305.089 213.771L269.321 125.917L257.505 146.364ZM513.13 228.079L617.053 235.214L608.174 213.166L504.251 206.013L513.13 228.079ZM518.22 91.8045C523.76 92.1841 528.487 94.5923 532.402 99.0292C536.317 103.324 538.067 108.514 537.652 114.6C537.272 120.116 534.906 124.879 530.552 128.889C526.328 132.899 521.245 134.702 515.301 134.299C509.476 133.896 504.672 131.553 500.887 127.27C497.257 122.714 495.644 117.536 496.047 111.735C496.462 105.649 498.77 100.738 502.969 97.0006C507.311 93.1331 512.395 91.4011 518.22 91.8045ZM817.532 56.9796C823.214 57.3711 827.942 59.7794 831.714 64.2044C835.499 68.4871 837.189 73.6002 836.786 79.5437C836.394 85.2144 834.022 90.0487 829.668 94.0466C825.456 98.0683 820.438 99.8774 814.613 99.4741C808.658 99.0707 803.788 96.7218 800.004 92.4273C796.373 87.8718 794.766 82.6282 795.181 76.6965C795.585 70.753 797.886 65.9127 802.086 62.1758C806.428 58.3083 811.576 56.5763 817.532 56.9796Z" fill="black"/>
-</svg><nav class="mid"><span>Art Gallery</span><button id="intBtn">Interludes</button><button id="aboutBtn">About the artist</button><button id="contactBtn">Contact</button></nav><span><button id="thm" aria-pressed="false">Light</button><button id="snd" aria-pressed="false">Sound off</button></span></header>
+</svg><nav class="mid"><button id="homeBtn">Art Gallery</button><button id="intBtn">Interludes</button><button id="aboutBtn">About the artist</button><button id="contactBtn">Contact</button></nav><span><button id="thm" aria-pressed="false">Light</button><button id="snd" aria-pressed="false">Sound off</button></span></header>
 
 <style>
 html:has(body.home){background:light-dark(#f6f5f1,#121211)}
@@ -503,12 +503,14 @@ h1,h2,h3{font-weight:500}
 .bar,.ctop,.bar .mid button{text-transform:uppercase;font-size:12.5px;letter-spacing:.02em}
 .bar b{font-weight:600}
 #snd,#thm{text-transform:uppercase;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px;line-height:1}
-.bar{align-items:center;min-height:52px}
+.bar{align-items:center;min-height:52px;grid-template-columns:auto 1fr auto}
 .bar>*{display:flex;align-items:center;line-height:1;font-size:12.5px;font-weight:500;color:var(--ink)}
 .bar>:first-child{justify-content:flex-start}.bar>.mid{justify-content:center}.bar>:last-child{justify-content:flex-end;gap:14px}
-.bar .mid span,.bar .mid button{font:inherit;color:inherit;letter-spacing:.02em}
+.bar .mid span,.bar .mid button{font:inherit;color:inherit;letter-spacing:.02em;white-space:nowrap}
 .bar .mid{background:var(--block);border:1px solid var(--rule);border-radius:999px;padding:10px 24px;gap:24px}
-#snd,#thm{background:var(--block);border:1px solid var(--rule);border-radius:999px;padding:8px 16px}
+#snd,#thm{background:var(--block);border:1px solid var(--rule);border-radius:999px;padding:8px 16px;white-space:nowrap}
+#homeBtn{color:var(--mute)}
+#homeBtn:hover{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
 .bar .logo{height:36px;width:auto;display:block}
 :root[data-theme=dark] .bar .logo{filter:invert(1)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar .logo{filter:invert(1)}}
@@ -956,6 +958,7 @@ addEventListener("keydown",e=>{
  if(ct.classList.contains("open")&&e.key==="Escape"){closeCt();return}
  if(cat.classList.contains("open")&&e.key==="Escape")closeC();
 });
+$("#homeBtn").onclick=()=>{closeI();closeA();closeCt();closeC()};
 /* ---------- theme toggle ---------- */
 function repaintGradients(){paintBase();document.querySelectorAll("#bgx div[data-id]").forEach(d=>{const h=HUES[d.dataset.id];if(h)d.style.background=GRAD(h[0],h[1],h[1])})}
 function syncThemeBtn(){const on=dark();$("#thm").textContent=on?"Dark":"Light";$("#thm").setAttribute("aria-pressed",String(on))}
