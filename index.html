@@ -408,8 +408,9 @@ body.home{background:transparent}
 :root{--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--blue:light-dark(#0019ff,#6e86ff);--hover:var(--blue);--serif:"Times New Roman",Times,"Liberation Serif",serif}
 :root[data-theme=dark]{--hover:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hover:#fff}}
-h1,h2,h3,.bar,.ctop{font-family:var(--mono);letter-spacing:-.02em}
-h1,h2,h3{font-weight:500}
+h1,h2,h3,.bar,.ctop{letter-spacing:-.02em}
+.bar,.ctop{font-family:var(--mono)}
+h1,h2,h3{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900}
 .bar,.ctop,.bar .mid button{text-transform:uppercase;font-size:12.5px;letter-spacing:.02em}
 .bar b{font-weight:600}
 #snd,#thm{text-transform:uppercase;letter-spacing:.02em;display:inline-flex;align-items:center;gap:8px;line-height:1}
