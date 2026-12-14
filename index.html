@@ -66,7 +66,14 @@ img{max-width:100%;display:block}
 .ctop .tl button{min-height:0;height:var(--hh);padding:0 4px;font-size:11px;letter-spacing:.06em;color:var(--ink);transition:font-weight .5s cubic-bezier(.16,1,.3,1)}
 .ctop .tl button:hover{font-weight:700;text-decoration:none;color:var(--ink)}
 .ctop .tl button:focus:not(:focus-visible){outline:none}.ctop .tl button:focus-visible{outline:1px solid var(--rule);outline-offset:-16px}
-.ctop .tl button::before{content:"[ "}.ctop .tl button::after{content:" ]"}
+.ctop .tl{gap:4px;flex:none}
+.ctop .crumb{flex:1 1 auto;min-width:0;overflow:hidden}
+button.ico{flex:none;width:36px;height:36px!important;min-height:0;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;color:var(--ink);transition:border-color .3s,background-color .3s,color .3s}
+button.ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:square;transition:stroke-width .5s cubic-bezier(.16,1,.3,1)}
+button.ico:hover,button.ico:focus-visible{border-color:var(--rule);text-decoration:none!important;color:var(--ink)!important}
+button.ico:hover svg{stroke-width:2.2}
+button.ico:disabled{opacity:.3}
+button.ico[hidden]{display:none}
 .sn-top{height:var(--hh);box-sizing:border-box;padding-top:0!important;padding-bottom:0!important}
 .side[dir=rtl]{text-align:start}
 .sn-lang{display:flex;gap:4px}
@@ -278,7 +285,7 @@ body.home{background:transparent}
 </style>
 <section class="cat" id="cat" role="dialog" aria-modal="true" aria-labelledby="ctitle">
   <div class="ctop g"><nav class="crumb"><button id="home">Fuzool</button><span>/</span><span>Art Gallery</span><span>/</span><b id="cname"></b></nav>
-  <div class="tl"><button id="cprev">Previous</button><button id="cnext">Next</button><button id="cclose">Close</button></div></div>
+  <div class="tl"><button id="cprev" class="ico" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="cnext" class="ico" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button id="cclose" class="ico" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   <div class="g" id="cin"></div>
 </section>
 
@@ -302,7 +309,7 @@ body.home{background:transparent}
 </style>
 <section class="cat" id="intl" role="dialog" aria-modal="true" aria-labelledby="ititle">
   <div class="ctop g"><nav class="crumb"><button id="ihome" data-t>Fuzool</button><span>/</span><b data-t>Interludes</b></nav>
-  <div class="tl"><button id="iclose" data-t>Close</button></div></div>
+  <div class="tl"><button id="iclose" class="ico" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   <div class="g ab">
    <header class="ab-hd">
     <div class="ab-meta"><span data-t>01 — Interludes</span><span data-t>Hyderabad, Sindh</span></div>
@@ -342,7 +349,7 @@ body.home{background:transparent}
 </style>
 <section class="cat" id="about" role="dialog" aria-modal="true" aria-labelledby="atitle">
   <div class="ctop g"><nav class="crumb"><button id="ahome" data-t>Fuzool</button><span>/</span><b data-t>About the artist</b></nav>
-  <div class="tl"><button id="aclose" data-t>Close</button></div></div>
+  <div class="tl"><button id="aclose" class="ico" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   <div class="g ab">
    <header class="ab-hd">
     <div class="ab-meta"><span data-t>02 — About</span><span data-t>Hyderabad, Sindh</span></div>
@@ -461,7 +468,7 @@ body.home{background:transparent}
 </style>
 <section class="cat" id="contact" role="dialog" aria-modal="true" aria-labelledby="cttitle">
   <div class="ctop g"><nav class="crumb"><button id="cthome" data-t>Fuzool</button><span>/</span><b data-t>Contact</b></nav>
-  <div class="tl"><button id="ctclose" data-t>Close</button></div></div>
+  <div class="tl"><button id="ctclose" class="ico" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
   <div class="g ab">
    <header class="ab-hd">
     <div class="ab-meta"><span data-t>03 — Contact</span><span data-t>Hyderabad, Sindh</span></div>
@@ -543,7 +550,7 @@ body.home{background:transparent}
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vt">
   <div class="vf"><img id="vimg" alt=""></div>
   <aside class="vs"><span class="m" id="vc"></span><h3 id="vt"></h3><p id="vn"></p><span class="m" id="vg"></span><div class="eds" id="ve"></div>
-  <div class="vn"><button id="vp">Previous</button><button id="vx">Next</button><button id="vq">Close</button></div></aside>
+  <div class="vn"><button id="vp" class="ico" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button id="vx" class="ico" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button id="vq" class="ico" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></aside>
 </div>
 
 <style>
