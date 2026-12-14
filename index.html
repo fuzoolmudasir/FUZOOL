@@ -404,10 +404,10 @@ body.home{background:transparent}
 </div>
 
 <style>
-::selection{color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,transparent);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-skip-ink:none}
+::selection{color:var(--hover);background:color-mix(in srgb,var(--hover) 9%,transparent);text-decoration:underline wavy var(--hover);text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-skip-ink:none}
 :root{--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--blue:light-dark(#0019ff,#6e86ff);--hover:var(--blue);--serif:"Times New Roman",Times,"Liberation Serif",serif}
-:root[data-theme=dark]{--hover:#ffe600}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hover:#ffe600}}
+:root[data-theme=dark]{--hover:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hover:#fff}}
 h1,h2,h3,.bar,.ctop{font-family:var(--mono);letter-spacing:-.02em}
 h1,h2,h3{font-weight:500}
 .bar,.ctop,.bar .mid button{text-transform:uppercase;font-size:12.5px;letter-spacing:.02em}
