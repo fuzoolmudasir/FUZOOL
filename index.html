@@ -221,7 +221,7 @@ body.home{background:transparent}
 .tcap{font-size:14px;line-height:1.35}
 .tcap b{display:block;font-family:var(--mono);font-weight:500;letter-spacing:-.02em;font-size:15px}
 .tcap span{color:var(--mute)}
-.itile:hover .tcap b,.itile:focus-visible .tcap b{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.itile:hover .tcap b,.itile:focus-visible .tcap b{color:var(--hover);text-decoration:underline wavy var(--hover);text-decoration-thickness:1.5px;text-underline-offset:.22em}
 @media(max-width:760px){.ilh{grid-template-columns:1fr}}
 </style>
 <section class="cat" id="intl" role="dialog" aria-modal="true" aria-labelledby="ititle">
@@ -352,18 +352,18 @@ body.home{background:transparent}
 .bkbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.02em}
 .bkbar span{color:var(--mute)}
 .bkbar button{min-height:32px}
-.bkbar button:hover{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.bkbar button:hover{color:var(--hover);text-decoration:underline wavy var(--hover);text-decoration-thickness:1.5px;text-underline-offset:.22em}
 .bkin{flex:1;overflow:auto;overscroll-behavior:contain}
 .wcar{margin:12px 0 6px;background:var(--block);border:1px solid var(--rule);padding:14px 0 6px}
 .wcar .pg img{height:min(62svh,560px)}
 .wcn{display:flex;justify-content:center;align-items:center;gap:18px;font-family:var(--mono);font-size:12px;text-transform:uppercase;margin-top:8px}
-.wcn button{min-height:32px}.wcn button:hover{color:var(--blue);text-decoration:underline wavy var(--blue)}
+.wcn button{min-height:32px}.wcn button:hover{color:var(--hover);text-decoration:underline wavy var(--hover)}
 .wcn button:disabled{opacity:.35}
 .wgh{margin:14px 0 4px!important;font-size:14px}
 .icov{width:100%;aspect-ratio:1;object-fit:cover;margin:0 0 12px;display:block}
 .ibox .wl2{text-align:left;color:var(--blue)}
 .urbadge{margin-top:14px;color:var(--ink);transition:color .2s}
-.urbadge:hover,.urbadge:focus-within{color:var(--blue)}
+.urbadge:hover,.urbadge:focus-within{color:var(--hover)}
 .urbadge .urmark{width:100%;max-width:190px;height:auto;display:block}
 .desk{width:100%;height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .desk::-webkit-scrollbar{display:none}
@@ -405,7 +405,9 @@ body.home{background:transparent}
 
 <style>
 ::selection{color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,transparent);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-skip-ink:none}
-:root{--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--blue:light-dark(#0019ff,#6e86ff);--serif:"Times New Roman",Times,"Liberation Serif",serif}
+:root{--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--blue:light-dark(#0019ff,#6e86ff);--hover:var(--blue);--serif:"Times New Roman",Times,"Liberation Serif",serif}
+:root[data-theme=dark]{--hover:#ffe600}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hover:#ffe600}}
 h1,h2,h3,.bar,.ctop{font-family:var(--mono);letter-spacing:-.02em}
 h1,h2,h3{font-weight:500}
 .bar,.ctop,.bar .mid button{text-transform:uppercase;font-size:12.5px;letter-spacing:.02em}
@@ -436,10 +438,10 @@ h1,h2,h3{font-weight:500}
 .igrow{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;border-top:1px solid var(--rule);padding-top:18px;margin-top:4px}
 .igrow h2{margin:0}
 .ig{font-family:var(--mono);font-size:clamp(22px,3.4vw,44px);letter-spacing:-.04em;text-decoration:none;color:var(--ink)}
-.ig:hover,.ig:focus-visible{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-skip-ink:none}
+.ig:hover,.ig:focus-visible{color:var(--hover);text-decoration:underline wavy var(--hover);text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-skip-ink:none}
 .igrow span{color:var(--mute);font-size:13px}
 .bt b{font-weight:500}
-h1:hover,h2:hover,h3:hover,.bar b:hover,.hot,.blk:hover .bt b,.blk:focus-visible .bt b,.crumb button:hover,.tl button:hover,.vn button:hover,.info li button:hover,.info li button:focus-visible,.bar .mid button:hover,#snd:hover,#thm:hover{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-skip-ink:none}
+h1:hover,h2:hover,h3:hover,.bar b:hover,.hot,.blk:hover .bt b,.blk:focus-visible .bt b,.crumb button:hover,.tl button:hover,.vn button:hover,.info li button:hover,.info li button:focus-visible,.bar .mid button:hover,#snd:hover,#thm:hover{color:var(--hover);text-decoration:underline wavy var(--hover);text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-skip-ink:none}
 /* phone: one case at a time, swipe sideways */
 .dots{display:none}
 @media(max-width:760px){
@@ -474,7 +476,7 @@ h1:hover,h2:hover,h3:hover,.bar b:hover,.hot,.blk:hover .bt b,.blk:focus-visible
 }
 .info{grid-template-columns:repeat(5,minmax(0,1fr))}
 .contact a.mail{display:inline-block;margin-top:6px;color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:-.01em;overflow-wrap:anywhere}
-.contact a.mail:hover,.contact a.mail:focus-visible{color:var(--blue);text-decoration:underline wavy var(--blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.contact a.mail:hover,.contact a.mail:focus-visible{color:var(--hover);text-decoration:underline wavy var(--hover);text-decoration-thickness:1.5px;text-underline-offset:.22em}
 @media(max-width:760px){.info{grid-template-columns:1fr 1fr}.contact{grid-column:1/-1}}
 </style>
 <script>
