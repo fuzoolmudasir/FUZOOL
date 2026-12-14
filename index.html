@@ -242,8 +242,14 @@ body.home{background:transparent}
 <section class="cat" id="intl" role="dialog" aria-modal="true" aria-labelledby="ititle">
   <div class="ctop g"><nav class="crumb"><button id="ihome">Fuzool</button><span>/</span><b>Interludes</b></nav>
   <div class="tl"><button id="iclose">Close</button></div></div>
-  <div class="g ilw">
-   <header class="ilh"><p class="tag">Interludes — 01</p><h1 id="ititle">Interludes</h1><p>The short series between the collections. Fewer pieces, same feeling. Click a cover to open it.</p></header>
+  <div class="g ab">
+   <header class="ab-hd">
+    <div class="ab-meta"><span>[01] Interludes</span><span>Between the collections</span></div>
+    <h1 id="ititle">Interludes</h1>
+    <div class="ab-rail"><span>[side a]</span><div class="ab-line"><i></i></div><span>[side b]</span></div>
+    <p class="ab-aka"><mark>fewer pieces</mark> <mark>same feeling</mark></p>
+   </header>
+   <div class="ab-grid"><div class="ab-cell ab-12"><span class="ab-k">note</span><p class="ab-big">The short series between the collections. Click a cover to open it.</p></div></div>
    <div class="tapes" id="tapes"></div>
   </div>
 </section>
@@ -333,7 +339,7 @@ body.home{background:transparent}
 .ab-rail{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:300;text-transform:uppercase;color:var(--mute)}
 .ab-line{flex:1;height:1px;background:var(--rule);position:relative}
 .ab-line i{position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:var(--ink)}
-#about.open .ab-line i{animation:abdot 2.4s cubic-bezier(.16,1,.3,1) .2s both}
+.cat.open .ab-line i{animation:abdot 2.4s cubic-bezier(.16,1,.3,1) .2s both}
 @keyframes abdot{from{left:0}to{left:calc(100% - 7px)}}
 .ab-aka{margin:0;display:flex;flex-wrap:wrap;gap:6px;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
 .ab-aka mark{background:var(--ink);color:var(--bg);padding:4px 8px}
@@ -362,37 +368,56 @@ body.home{background:transparent}
 .ab-links{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 28px}
 .ab-links a{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink);text-decoration:none;font-weight:300;transition:font-weight .6s cubic-bezier(.16,1,.3,1)}
 .ab-links a:hover{font-weight:700}
+.ab-facts a{color:inherit;text-decoration:none;transition:font-weight .6s cubic-bezier(.16,1,.3,1)}
+.ab-facts a:hover{font-weight:700}
+.ab-big{font-size:clamp(14px,1.4vw,17px)!important;text-transform:uppercase;font-weight:300!important;max-width:none!important}
+.ab-write{gap:6px}
+.ab-write .ab-k{margin-bottom:8px}
+.ab-write a{display:flex;align-items:baseline;gap:14px;padding:10px 0;border-top:1px solid var(--rule);color:var(--ink);text-decoration:none;font-size:clamp(20px,3.6vw,44px);font-weight:200;letter-spacing:-.04em;overflow-wrap:anywhere;transition:font-weight .7s cubic-bezier(.16,1,.3,1),letter-spacing .7s cubic-bezier(.16,1,.3,1)}
+.ab-write a i{font-style:normal;font-size:12px;font-weight:300;letter-spacing:0;color:var(--mute);background:none;padding:0}
+.ab-write a:hover{font-weight:600;letter-spacing:-.05em}
+.ab .tapes{counter-reset:tape;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));justify-content:stretch;gap:10px;margin-top:10px}
+.ab .itile{display:flex;flex-direction:column;gap:14px;border:1px solid var(--rule);border-radius:14px;padding:12px 12px 16px;background:color-mix(in srgb,var(--bg) 70%,transparent);font-family:var(--mono);color:var(--ink);transition:border-color .4s}
+.ab .itile:hover,.ab .itile:focus-visible{border-color:var(--ink)}
+.ab .ic{border-radius:9px;box-shadow:none;aspect-ratio:4/5}
+.ab .ic::before{content:"[" counter(tape,decimal-leading-zero) "]";top:10px;left:10px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:999px;font-weight:300;padding:3px 9px}
+.ab .tcap{display:flex;flex-direction:column;gap:6px;padding:0 6px;font-size:11.5px}
+.ab .tcap b{font-family:var(--mono);font-size:clamp(17px,1.6vw,21px);font-weight:250;text-transform:uppercase;letter-spacing:-.03em;transition:font-weight .7s cubic-bezier(.16,1,.3,1)}
+.ab .itile:hover .tcap b,.ab .itile:focus-visible .tcap b{font-weight:700;color:var(--ink);text-decoration:none}
+.ab .tcap span{font-weight:300;text-transform:uppercase;letter-spacing:.04em;font-size:10.5px}
+.ab .tcap .tmed{text-transform:none;letter-spacing:0;font-size:11.5px;border-top:1px solid var(--rule);padding-top:8px;margin-top:2px}
+.ab .topen{padding:0 6px;font-size:10.5px;font-weight:300;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);transition:color .4s,font-weight .6s}
+.ab .itile:hover .topen{color:var(--ink);font-weight:600}
 @media(max-width:860px){.ab-lead,.ab-facts,.ab-6,.ab-5,.ab-7{grid-column:span 12}.ab-list li{grid-template-columns:3em 1fr}.ab-list span{grid-column:2}.ab-hd{padding:16px 16px 20px}.ab-cell{padding:14px 16px 18px}}
 </style>
 <section class="cat" id="contact" role="dialog" aria-modal="true" aria-labelledby="cttitle">
   <div class="ctop g"><nav class="crumb"><button id="cthome">Fuzool</button><span>/</span><b>Contact</b></nav>
   <div class="tl"><button id="ctclose">Close</button></div></div>
-  <div class="g abw">
-   <article class="wiki">
-    <header class="wh"><p class="tag">Contact — 03</p><h1 id="cttitle">Contact</h1><p class="from">Commissions · Collaborations · Fuzool Studio</p></header>
-    <div class="wgrid">
-     <div class="wbody">
-      <p class="lead">For commissions, collaborations, or just to say something — <b>Fuzool (Muhammad Mudasir Basit)</b> is reachable directly by email, or on Instagram.</p>
-      <nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#ct-get">Get in touch</a></li><li><a href="#ct-work">Working together</a></li></ol></nav>
-
-      <h2 id="ct-get">Get in touch</h2>
-      <p>Open to commissions, collaborations and freelance work alongside his day job at Wyrd Co. Email is the fastest way to reach him; Instagram DMs work too, for anything shorter.</p>
-
-      <h2 id="ct-work">Working together</h2>
-      <p>Most inquiries are for cover art, posters, branding or campaign visuals. A short brief helps: who it's for, the deadline, and anything that should or shouldn't be in the frame. The personal collections shown here aren't commissioned work and stay his own.</p>
-     </div>
-     <aside class="ibox" aria-label="Contact details">
-      <p class="it">Fuzool</p>
-      <dl>
-       <dt>Email</dt><dd><a class="wl2" href="mailto:fuzoolmudasir@gmail.com">fuzoolmudasir@gmail.com</a></dd>
-       <dt>Instagram</dt><dd><a class="wl2" href="https://www.instagram.com/fuzoolmudasir/" target="_blank" rel="noopener">@fuzoolmudasir</a></dd>
-       <dt>Based in</dt><dd>Hyderabad, Sindh, Pakistan</dd>
-       <dt>Studio</dt><dd>Fuzool Studio</dd>
-       <dt>Availability</dt><dd>Open to commissions</dd>
-      </dl>
-     </aside>
-    </div>
-   </article>
+  <div class="g ab">
+   <header class="ab-hd">
+    <div class="ab-meta"><span>[03] Contact</span><span>Hyderabad, Sindh — PK</span></div>
+    <h1 id="cttitle">Contact</h1>
+    <div class="ab-rail"><span>[brief]</span><div class="ab-line"><i></i></div><span>[reply]</span></div>
+    <p class="ab-aka"><mark>commissions</mark> <mark>collaborations</mark> <mark>Fuzool Studio</mark></p>
+    <nav class="ab-idx" aria-label="Contents"><a href="#ct-get">[01] get in touch</a><a href="#ct-work">[02] working together</a><a href="#ct-links">[03] write</a></nav>
+   </header>
+   <div class="ab-grid">
+    <div class="ab-cell ab-lead"><span class="ab-k">intro</span><p>For commissions, collaborations, or just to say something, Fuzool is reachable directly by email or on Instagram.</p></div>
+    <dl class="ab-cell ab-facts"><span class="ab-k">info</span>
+     <div><dt>Email</dt><dd><a href="mailto:fuzoolmudasir@gmail.com">fuzoolmudasir@gmail.com</a></dd></div>
+     <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/fuzoolmudasir/" target="_blank" rel="noopener">@fuzoolmudasir</a></dd></div>
+     <div><dt>Based in</dt><dd>Hyderabad, Sindh, Pakistan</dd></div>
+     <div><dt>Studio</dt><dd>Fuzool Studio</dd></div>
+     <div><dt>Availability</dt><dd>Open to commissions</dd></div>
+    </dl>
+    <section class="ab-cell ab-6" id="ct-get"><span class="ab-k">[01] get in touch</span>
+     <p>Open to commissions, collaborations and freelance work alongside his day job at Wyrd Co. Email is the fastest way to reach him; Instagram DMs work too, for anything shorter.</p></section>
+    <section class="ab-cell ab-6" id="ct-work"><span class="ab-k">[02] working together</span>
+     <p>Most inquiries are for cover art, posters, branding or campaign visuals. A short brief helps: who it's for, the deadline, and anything that should or shouldn't be in the frame. The personal collections shown here aren't commissioned work and stay his own.</p></section>
+    <section class="ab-cell ab-12 ab-write" id="ct-links"><span class="ab-k">[03] write</span>
+     <a href="mailto:fuzoolmudasir@gmail.com"><i>[+]</i> fuzoolmudasir@gmail.com</a>
+     <a href="https://www.instagram.com/fuzoolmudasir/" target="_blank" rel="noopener"><i>[+]</i> @fuzoolmudasir</a></section>
+   </div>
   </div>
 </section>
 <style>
@@ -830,7 +855,7 @@ const ct=$("#contact");let ctFocus=null;
 function openCt(){if(il.classList.contains("open"))closeI(true);if(cat.classList.contains("open"))closeC();if(ab.classList.contains("open"))closeA(true);ctFocus=document.activeElement;ct.scrollTop=0;ct.classList.add("open");document.body.style.overflow="hidden";if(location.hash!=="#contact")history.replaceState(null,"","#contact");setTimeout(()=>$("#ctclose").focus({preventScroll:true}),30);syncNavActive()}
 function closeCt(keep){ct.classList.remove("open");if(!keep){document.body.style.overflow="";if(location.hash)history.replaceState(null,"",location.pathname+location.search);ctFocus&&ctFocus.focus&&ctFocus.focus({preventScroll:true})}syncNavActive()}
 $("#contactBtn").onclick=openCt;$("#ctclose").onclick=()=>closeCt();$("#cthome").onclick=()=>closeCt();
-$("#contact").addEventListener("click",e=>{const a=e.target.closest('.toc a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)$("#contact").scrollTo({top:t.offsetTop-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+$("#contact").addEventListener("click",e=>{const a=e.target.closest('.ab-idx a');if(!a)return;e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)$("#contact").scrollTo({top:t.getBoundingClientRect().top-$("#contact").getBoundingClientRect().top+$("#contact").scrollTop-70,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 /* ---------- read me: a wiki-style article for each collection ---------- */
 const WIKI={
  "paracetamol":{type:"Digital art series",prev:null,next:"paracetamol-vol-2",track:"Sharmeeli, Frappe Ash & toorjo dey",
@@ -898,7 +923,7 @@ $("#bkq").onclick=()=>bk.classList.remove("open");
 addEventListener("keydown",e=>{if(!bk.classList.contains("open"))return;e.stopImmediatePropagation();if(e.key==="ArrowRight")bkGoTo(bkAt+1);if(e.key==="ArrowLeft")bkGoTo(bkAt-1);if(e.key==="Escape")bk.classList.remove("open")},true);
 /* ---------- interludes: the shorter series ---------- */
 const il=$("#intl");let ilFocus=null;
-$("#tapes").innerHTML=C.filter(c=>c.mix).map(c=>`<button class="itile tape" data-id="${c.id}" aria-label="Open ${esc(c.name)}"><span class="ic"><img alt="${esc(c.name)} cover" loading="lazy" src="${coverSrc(c)}"></span><span class="tcap"><b>${esc(c.name)}</b><span>${pieces(c)} pieces · ${esc(c.status)}</span></span></button>`).join("");
+$("#tapes").innerHTML=C.filter(c=>c.mix).map(c=>`<button class="itile tape" data-id="${c.id}" aria-label="Open ${esc(c.name)}"><span class="ic"><img alt="${esc(c.name)} cover" loading="lazy" src="${coverSrc(c)}"></span><span class="tcap"><b>${esc(c.name)}</b><span>${pieces(c)} pieces · ${esc(c.status)}</span>${c.medium?`<span class="tmed">${esc(c.medium)}</span>`:""}</span><span class="topen">[+] open</span></button>`).join("");
 $("#tapes").addEventListener("click",e=>{const b=e.target.closest(".tape");if(!b)return;closeI(true);openC(b.dataset.id)});
 $("#tapes").addEventListener("pointerover",e=>{const b=e.target.closest(".tape");if(b&&typeof playFor==="function")playFor(b.dataset.id)});
 $("#tapes").addEventListener("pointerleave",()=>{if(typeof playFor==="function")playFor(null)});
