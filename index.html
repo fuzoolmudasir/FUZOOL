@@ -802,13 +802,12 @@ body.ov .blue{visibility:hidden}
     <section class="ab-cell ab-12 st-feat" id="st-feat" hidden></section>
     <section class="ab-cell ab-12" id="st-clients"><span class="ab-k" data-t>02 — Selected work</span>
      <ol class="ab-list">
-      <li><b>Alemam</b><span><span data-t>"Ek Dam Mast": cover art and creative direction</span> <em class="wyrd">with Wyrd Co.</em></span></li>
+      <li class="flip" data-flip="alemam"><b>Alemam</b><span data-t>"Ek Dam Mast": cover art and creative direction</span></li>
       <li><b>Hashim Ishaq</b><span data-t>"For the President": cover art</span></li>
       <li class="flip" data-flip="uzair"><b>Uzair Jaswal</b><span><span data-t>The Comeback Tour 2026: tour posters</span> <em class="wyrd">with Wyrd Co.</em></span></li>
       <li><b>Ali Soomro</b><span data-t>B.I.TT EP: five thumbnails, full creative ownership</span></li>
       <li><b>Danish Roomi</b><span data-t>Music video typography</span></li>
-      <li><b>Daniyal Omar</b><span data-t>Client work</span></li>
-      <li><b>CGF</b><span data-t>Client work</span></li>
+      <li><b>Daniyal Omar × CGF</b><span><span data-t>Client work</span> <em class="wyrd">with Wyrd Co.</em></span></li>
       <li><b>Wyrd Co.</b><span data-t>Branding, merch and sticker sheets</span></li>
      </ol></section>
     <section class="ab-cell ab-6" id="st-process"><span class="ab-k" data-t>03 — Process</span>
@@ -1305,16 +1304,16 @@ const st=$("#studio");let stFocus=null;
 const FEATURED=null; /* {title,client,role,year,img,note} */
 function renderFeat(){const el=$("#st-feat");if(!FEATURED){el.hidden=true;return}const f=FEATURED;el.hidden=false;el.innerHTML=`<span class="ab-k">${t("01 — Featured")}</span><div class="stf-wrap"><img src="${f.img}" alt="${esc(f.title)}" loading="lazy"><div><h2>${esc(f.title)}</h2><p>${esc(f.client)} · ${esc(f.role)} · ${esc(f.year)}</p>${f.note?`<p>${esc(f.note)}</p>`:""}</div></div>`}
 renderFeat();
-(function(){const FLIP={uzair:["01-karachi","03-lahore","04-karachi-nov","02-karachi-tickets","05-vip-invite","06-live","07-live-dark"]};
+(function(){const FLIP={uzair:["01-karachi","03-lahore","04-karachi-nov","02-karachi-tickets","05-vip-invite","06-live","07-live-dark"].map(f=>`art/uzair/${f}-t.webp`),alemam:["art/work/alemam-ekdammast-t.webp"]};
 const box=document.createElement("div");box.className="flipbox";box.setAttribute("aria-hidden","true");box.innerHTML='<img alt="">';document.body.appendChild(box);
 const img=box.firstChild;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;let timer=null,i=0,list=[];
-let loaded=false;const preload=()=>{if(loaded)return;loaded=true;Object.values(FLIP).flat().forEach(f=>{new Image().src=`art/uzair/${f}-t.webp`})};
-const frame=()=>{img.src=`art/uzair/${list[i%list.length]}-t.webp`;const r=(Math.random()*8-4).toFixed(1),dx=(Math.random()*10-5).toFixed(0),dy=(Math.random()*10-5).toFixed(0);img.style.transform=`translate(${dx}px,${dy}px) rotate(${r}deg)`;i++};
-const start=li=>{list=FLIP[li.dataset.flip];i=0;frame();box.classList.add("on");if(!RM){clearInterval(timer);timer=setInterval(frame,170)}};
+let loaded=false;const preload=()=>{if(loaded)return;loaded=true;Object.values(FLIP).flat().forEach(f=>{new Image().src=f})};
+const frame=()=>{img.src=list[i%list.length];const r=(Math.random()*8-4).toFixed(1),dx=(Math.random()*10-5).toFixed(0),dy=(Math.random()*10-5).toFixed(0);img.style.transform=`translate(${dx}px,${dy}px) rotate(${r}deg)`;i++};
+const start=li=>{list=FLIP[li.dataset.flip];i=0;frame();box.classList.add("on");if(!RM&&list.length>1){clearInterval(timer);timer=setInterval(frame,170)}};
 const stop=()=>{clearInterval(timer);timer=null;box.classList.remove("on")};
 const move=e=>{const r=e.currentTarget.getBoundingClientRect(),w=box.offsetWidth||220;box.style.left=Math.min(innerWidth-w/2-16,Math.max(r.left+r.width*.72,e.clientX+w/2+40))+"px";box.style.top=Math.min(innerHeight-w*.65,Math.max(w*.65+60,r.top+r.height/2))+"px"};
-document.querySelectorAll("li.flip").forEach(li=>{li.addEventListener("pointerenter",e=>{preload();if(e.pointerType==="touch")return;move(e);start(li)});li.addEventListener("pointermove",e=>{if(e.pointerType!=="touch")move(e)});li.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")stop()});li.addEventListener("click",()=>{if(matchMedia("(hover:none)").matches){timer?stop():start(li)}})});
-document.addEventListener("pointerdown",e=>{if(timer&&!e.target.closest("li.flip"))stop()});
+document.querySelectorAll("li.flip").forEach(li=>{li.addEventListener("pointerenter",e=>{preload();if(e.pointerType==="touch")return;move(e);start(li)});li.addEventListener("pointermove",e=>{if(e.pointerType!=="touch")move(e)});li.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")stop()});li.addEventListener("click",()=>{if(matchMedia("(hover:none)").matches){box.classList.contains("on")?stop():start(li)}})});
+document.addEventListener("pointerdown",e=>{if(box.classList.contains("on")&&!e.target.closest("li.flip"))stop()});
 const st=$("#studio");new MutationObserver(()=>{if(!st.classList.contains("open"))stop()}).observe(st,{attributes:true,attributeFilter:["class"]});
 })();
 function openSt(){if(il.classList.contains("open"))closeI(true);if(cat.classList.contains("open"))closeC();if(ab.classList.contains("open"))closeA(true);if(ct.classList.contains("open"))closeCt(true);stFocus=document.activeElement;st.scrollTop=0;st.classList.add("open");document.body.style.overflow="hidden";if(location.hash!=="#work")history.replaceState(null,"","#work");setTimeout(()=>$("#stclose").focus({preventScroll:true}),30);syncNavActive()}
