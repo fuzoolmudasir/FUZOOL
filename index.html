@@ -624,6 +624,34 @@ button.seg.sr2{border-left:1px dashed var(--ink)!important}
 .ab-cell p,.wab .wsec p{font-size:15px!important;line-height:1.62!important;font-weight:400!important}
 .ab-lead p,.cab-about p,.wab-lead p{font-size:clamp(16px,1.45vw,20px)!important;line-height:1.45!important;letter-spacing:-.015em!important}
 .ab-cell p[dir=rtl],.wab .wsec p[dir=rtl],.ab-lead p[dir=rtl]{letter-spacing:0!important;line-height:1.95!important}
+/* profiler (hidden-face labels) */
+@media(min-width:901px){.vw{top:var(--hh)!important}}
+.vn{gap:0!important;align-items:center}
+
+.blk .sq{position:relative;overflow:hidden}
+.brk{position:absolute;width:14px;height:14px;border:1.5px solid var(--o);opacity:0;pointer-events:none;z-index:2;transition:opacity .25s,transform .45s cubic-bezier(.16,1,.3,1)}
+.brk.tl{top:8px;left:8px;border-right:0;border-bottom:0;transform:translate(10px,10px)}
+.brk.tr{top:8px;right:8px;border-left:0;border-bottom:0;transform:translate(-10px,10px)}
+.brk.bl{bottom:8px;left:8px;border-right:0;border-top:0;transform:translate(10px,-10px)}
+.brk.br{bottom:8px;right:8px;border-left:0;border-top:0;transform:translate(-10px,-10px)}
+.blk:hover .brk,.blk:focus-visible .brk{opacity:1;transform:none}
+.scan{position:absolute;left:0;right:0;top:-14%;height:14%;pointer-events:none;z-index:2;opacity:0;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--o) 28%,transparent) 85%,var(--o) 86%,transparent 88%)}
+.blk:hover .scan{animation:fzScan 1.1s cubic-bezier(.4,0,.2,1) 1}
+@keyframes fzScan{0%{top:-14%;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.blk:hover .sq img{animation:fzGlitch .45s steps(2,end) 1}
+@keyframes fzGlitch{0%{transform:translate(0)}25%{transform:translate(-3px,1px);filter:saturate(1.6) hue-rotate(-12deg)}50%{transform:translate(2px,-1px);clip-path:inset(12% 0 40% 0)}75%{transform:translate(-1px,0);clip-path:none}100%{transform:none;filter:none}}
+.prof{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:2px;pointer-events:none;font-family:var(--mono);font-size:9.5px;line-height:1.35;letter-spacing:.03em;text-transform:uppercase;text-align:left}
+.pl{background:rgba(8,8,8,.88);color:#ececec;padding:2px 7px 2px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;clip-path:inset(0 100% 0 0);transition:clip-path .38s steps(14,end)}
+.pl b{font-weight:600;color:var(--o);margin-right:7px}
+.pl em{font-style:normal}.pl em.ok{background:var(--o);color:#111;padding:0 3px}
+.blk:hover .pl,.blk:focus-visible .pl{clip-path:inset(0)}
+.blk:hover .pl:nth-child(2){transition-delay:.08s}.blk:hover .pl:nth-child(3){transition-delay:.16s}.blk:hover .pl:nth-child(4){transition-delay:.24s}.blk:hover .pl:nth-child(5){transition-delay:.32s}.blk:hover .pl:nth-child(6){transition-delay:.4s}.blk:hover .pl:nth-child(7){transition-delay:.48s}
+@media(hover:none){.prof,.brk,.scan{display:none}}
+@media(prefers-reduced-motion:reduce){.blk:hover .scan,.blk:hover .sq img{animation:none}.pl{transition:none}}
+.vprof{margin-top:18px;background:#0a0a0a;color:#e8e8e8;border-left:2px solid var(--o);padding:12px 14px 14px;font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.02em;white-space:pre;overflow-x:auto;min-height:7.5em}
+.vprof::first-line{color:var(--o);font-weight:600}
+.vprof::after{content:"_";color:var(--o);animation:fzBlink 1s steps(1) infinite}
+@keyframes fzBlink{50%{opacity:0}}
 /* desktop top nav */
 :root{--g:#1f9a4a;--r:#ff2a14}
 .tnav,.tctl{display:none}
@@ -750,7 +778,7 @@ button.seg.sr2{border-left:1px dashed var(--ink)!important}
 </style>
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vt">
   <div class="vf"><img id="vimg" alt=""></div>
-  <aside class="vs"><span class="m" id="vc"></span><h3 id="vt"></h3><p id="vn"></p><span class="m" id="vg"></span><div class="eds" id="ve"></div>
+  <aside class="vs"><span class="m" id="vc"></span><h3 id="vt"></h3><p id="vn"></p><span class="m" id="vg"></span><div class="eds" id="ve"></div><div class="vprof" id="vprof" hidden></div>
   <div class="vn"><button id="vp" class="ico seg sl" aria-label="Previous"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12L5 12z"/></svg></button><button id="vx" class="ico seg sr2" aria-label="Next"><svg class="tri" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12l12-6z"/></svg></button><button id="vq" class="ico xbtn" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></aside>
 </div>
 
@@ -1096,8 +1124,33 @@ light();
 
 /* ---------- catalog ---------- */
 const cat=$("#cat");let cur=null,lastFocus=null;
+/* hidden-face profiler data: edit freely. who = code name, how = concealment method, exp = face shown */
+const FACES={
+ "C8H9NO2":[{who:"Paracetamol",how:"reduced to a formula"}],
+ "Different Resolution":[{who:"Paracetamol",how:"resolution drop"}],
+ "Prettiest Bug in the System":[{who:"Paracetamol",how:"system error"}],
+ "RESTRICTED BAGHEECHA":[{who:"Astronaut",how:"helmet",id:"Specimen 04"},{who:"Paracetamol",how:"sealed behind glass"}],
+ "EXPIRY DATE":[{who:"Paracetamol",how:"boxed + labelled"},{who:"Astronaut",how:"helmet"}],
+ "LAST DOSE":[{who:"Paracetamol",how:"reduced to a capsule"}],
+ "MAAZRAT":[{who:"Unknown figure",how:"blue static"}],
+ "I MISS PEOPLE":[{who:"Paracetamol",how:"face hidden"}],
+ "BACHPAN SE LEGIT":[{who:"Fuzool, age 5-12",exp:true,how:"photocopy"}],
+ "FINEST":[{who:"Fuzool",exp:true,how:"point-cloud scan"}],
+ "PRCTML (N-4)":[{who:"Paracetamol",how:"naqab"}],
+ "AVERAGE TEENAGER":[{who:"Astronaut",how:"full armour"}],
+ "EMOTIONALLY LOST":[{who:"Astronaut",how:"helmet"}],
+ "FAST FASHION HEARTS":[{who:"Friend circle",how:"classified"}],
+ "STILL CLICKING":[{who:"Astronaut",how:"helmet"}],
+ "Moved On (Self-certified)":[{who:"Astronaut",how:"classified"}],
+ "documents/NIMO.zip/":[{who:"Nimo",how:"compressed"}],
+ "Back to the canvas":[{who:"Astronaut",how:"classified"}],
+ "RAVEN & R-MN":[{who:"Raven",how:"classified"},{who:"R-MN",how:"classified"}]
+};
+const fhash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return "0x"+(h>>>0).toString(16).toUpperCase().padStart(8,"0")};
+function profTag(p){const f=FACES[p.t];if(!f)return"";const exp=f.every(x=>x.exp);
+ return `<span class="prof" aria-hidden="true"><span class="pl">&gt; scan ${esc(fhash(p.t))}</span>${f.slice(0,2).map(x=>`<span class="pl"><b>subj</b>${esc(x.who)}</span><span class="pl"><b>face</b><em class="${x.exp?"ok":""}">${x.exp?"exposed":"concealed"}</em>${x.exp?"":" :: "+esc(x.how)}</span>`).join("")}<span class="pl"><b>id</b>${exp?"match 100%":"no match // protected"}</span></span><i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i><i class="scan"></i>`}
 const blk=(p,i)=>p.soon?`<button class="blk" data-k="${p.k}"><div class="sq"><div class="txt"><b>${esc(p.t)}</b><span>${esc(p.g)}<br>In the studio</span></div></div><div class="bt"><b>${esc(p.t)}</b><span>Not yet released</span></div></button>`
- :`<button class="blk" data-k="${p.k}"><div class="sq"><img alt="${esc(p.t)}" loading="lazy" decoding="async" src="${src(p)}"></div><div class="bt"><b>${esc(p.t)}</b><span>${esc(p.g)}${p.credit?" · "+esc(p.credit):""}</span></div></button>`;
+ :`<button class="blk" data-k="${p.k}"><div class="sq"><img alt="${esc(p.t)}" loading="lazy" decoding="async" src="${src(p)}">${profTag(p)}</div><div class="bt"><b>${esc(p.t)}</b><span>${esc(p.g)}${p.credit?" · "+esc(p.credit):""}</span></div></button>`;
 function abFoot(){return `<div class="ab-foot"><span>${t("Fuzool")} — ${t("Art Gallery")}</span><span>${t("Muhammad Mudasir Basit")}</span><span>${t("Hyderabad, Sindh")}</span><span>fuzoolmudasir@gmail.com</span></div>`}
 function render(c){
  $("#cname").textContent=c.name;
@@ -1228,9 +1281,18 @@ function vShow(){const p=cur.list[vk],eds=p.img?[p.img,...(p.alts||[])]:[];
  $("#vimg").alt=p.t;$("#vt").textContent=p.t;$("#vc").textContent=cur.name+" · "+(vk+1)+" of "+cur.list.length;
  $("#vn").textContent=p.soon?"In the studio. Not released yet.":(p.n||"");$("#vg").textContent=p.g+(p.credit?" · "+p.credit:"")+(eds.length>1?" · Edition "+(ve+1)+" of "+eds.length:"");
  $("#ve").innerHTML=eds.length>1?eds.map((k,i)=>`<button class="${i===ve?"on":""}" data-e="${i}" aria-label="Edition ${i+1}"><img alt="" src="${IMG(k)}"></button>`).join(""):"";
- $("#vp").hidden=$("#vx").hidden=false}
+ $("#vp").hidden=$("#vx").hidden=false;vProf(p)}
+let vpT=0;
+function vProf(p){const el=$("#vprof");clearInterval(vpT);const f=p&&!p.soon&&FACES[p.t];if(!f){el.hidden=true;el.textContent="";return}
+ const pad=(s,n)=>(s+" ".repeat(n)).slice(0,n);
+ const lines=["FZL//PROFILER v2.6","> scan --target \""+p.t+"\"",""];
+ f.forEach((x,i)=>{const n="["+String(i+1).padStart(2,"0")+"] ";lines.push(n+pad("SUBJECT",10)+x.who.toUpperCase());if(x.id)lines.push("     "+pad("FILE",10)+x.id.toUpperCase());lines.push("     "+pad("FACE",10)+(x.exp?"EXPOSED":"CONCEALED"));lines.push("     "+pad("METHOD",10)+x.how.toUpperCase());lines.push("")});
+ lines.push(pad("HASH",15)+fhash(p.t+cur.id));lines.push(pad("STATUS",15)+(f.every(x=>x.exp)?"SELF-DECLARED":"IDENTITY PROTECTED"));
+ const txt=lines.join("\n");el.hidden=false;
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=txt;return}
+ let n=0;el.textContent="";vpT=setInterval(()=>{n=Math.min(txt.length,n+6);el.textContent=txt.slice(0,n);if(n>=txt.length)clearInterval(vpT)},16)}
 function vOpen(k){vk=k;ve=0;vShow();vw.classList.add("open");$("#vq").focus({preventScroll:true})}
-function vOpenX(){const c=cur;setImg(coverSrc(c),coverSrc(c,true));$("#vimg").alt=c.name+" cover";$("#vt").textContent="Cover";$("#vc").textContent=c.name;$("#vn").textContent="Official collection cover.";$("#vg").textContent="";$("#ve").innerHTML="";$("#vp").hidden=$("#vx").hidden=true;vw.classList.add("open");$("#vq").focus({preventScroll:true})}
+function vOpenX(){const c=cur;setImg(coverSrc(c),coverSrc(c,true));$("#vimg").alt=c.name+" cover";$("#vt").textContent="Cover";$("#vc").textContent=c.name;$("#vn").textContent="Official collection cover.";$("#vg").textContent="";$("#ve").innerHTML="";$("#vp").hidden=$("#vx").hidden=true;vProf(null);vw.classList.add("open");$("#vq").focus({preventScroll:true})}
 const vClose=()=>vw.classList.remove("open");
 $("#ve").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ve=+b.dataset.e;vShow()}});
 $("#vp").onclick=()=>{vk=(vk+cur.list.length-1)%cur.list.length;ve=0;vShow()};
