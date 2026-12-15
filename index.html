@@ -530,6 +530,14 @@ button.ico:focus-visible{outline:1px solid var(--rule);outline-offset:-1px}
 .ab-facts,.ab-6+.ab-6,.ab-5+.ab-7{border-left:1px solid var(--line)!important;padding-left:20px!important}
 .ab-12{padding-right:0!important}
 @media(max-width:860px){.ab-facts,.ab-6+.ab-6,.ab-5+.ab-7{border-left:none!important;padding-left:0!important}}
+/* display type for headings */
+:root{--disp:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,"Noto Kufi Arabic",Arial,sans-serif}
+h1,h2,h3,.ab h1,.sr h2,.ab-sf,.cab .cab-q{font-family:var(--disp)!important}
+h1,.ab h1{letter-spacing:-.045em!important}
+h2,h3{letter-spacing:-.03em!important}
+.ab-sf{letter-spacing:-.015em!important;font-size:clamp(15px,1.4vw,19px)!important;line-height:1.35!important}
+.ab h1{font-weight:300}
+[dir=rtl].ab-sf,h1[dir=rtl],h2[dir=rtl]{letter-spacing:0!important}
 </style>
 <section class="cat" id="contact" role="dialog" aria-modal="true" aria-labelledby="cttitle">
   <div class="ctop g"><nav class="crumb"><button id="cthome" data-t>Fuzool</button><span>/</span><b data-t>Contact</b></nav>
