@@ -1572,13 +1572,11 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let raf=0,t0=0,last=0,W=0,H=0,dpr=1,stars=[],far=[],rocks=[],dust=[],streaks=[],neb=null,planet=null,revealAt=0,open=false,back=null,timers=[];
 const R=(a,b)=>a+Math.random()*(b-a),lerp=(a,b,t)=>a+(b-a)*t;
 function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=bgc.width=fgc.width=Math.round(innerWidth*dpr);H=bgc.height=fgc.height=Math.round(innerHeight*dpr);neb=nebula();planet=planetSprite()}
-function nebula(){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
- const blob=(cx,cy,r,col,a)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)};
- blob(W*.18,H*.22,W*.45,"40,70,190",.28);blob(W*.82,H*.18,W*.38,"70,40,150",.22);blob(W*.6,H*.35,W*.3,"30,90,200",.16);blob(W*.3,H*.5,W*.25,"120,60,170",.1);
- // galaxy smudge
- x.save();x.translate(W*.78,H*.2);x.rotate(-.5);x.scale(1,.32);const g=x.createRadialGradient(0,0,0,0,0,W*.06);g.addColorStop(0,"rgba(230,225,255,.5)");g.addColorStop(.3,"rgba(150,160,255,.18)");g.addColorStop(1,"rgba(80,90,200,0)");x.fillStyle=g;x.beginPath();x.arc(0,0,W*.06,0,7);x.fill();x.restore();
- // fixed tiny stars
- for(let i=0;i<900;i++){const a=Math.random();x.fillStyle=`rgba(${R(200,255)|0},${R(210,240)|0},255,${a*a*.9})`;const s=Math.random()<.04?1.6*dpr:.7*dpr;x.fillRect(Math.random()*W,Math.random()*H,s,s)}
+const SKY=new Image();SKY.decoding="async";SKY.src="art/space-bg.webp";
+function nebula(){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#010104";x.fillRect(0,0,W,H);
+ const draw=()=>{const iw=SKY.naturalWidth,ih=SKY.naturalHeight,k=Math.max(W/iw,H/ih)*1.35,dw=iw*k,dh=ih*k,cl=(v,lo)=>Math.min(0,Math.max(lo,v));const ox=cl(W*(W>H?.8:.72)-.5*dw,W-dw),oy=cl(H*.3-.52*dh,H-dh);x.drawImage(SKY,ox,oy,dw,dh);
+  const v=x.createRadialGradient(W/2,H*.45,Math.min(W,H)*.2,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(0,0,0,.45)");x.fillStyle=v;x.fillRect(0,0,W,H)};
+ if(SKY.complete&&SKY.naturalWidth)draw();else SKY.addEventListener("load",draw,{once:true});
  return c}
 const MOON=new Image();MOON.decoding="async";MOON.src="art/moon.webp";
 function planetSprite(){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
