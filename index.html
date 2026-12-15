@@ -595,6 +595,29 @@ button.xbtn:hover svg{stroke-width:2.2!important}
 .sbtn.fill{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
 .sbtn.fill:hover,.sbtn.fill:focus-visible{background:none!important;color:var(--ink)!important}
 .ab-write a.sbtn,.ab-write a.sbtn.fill{border-top:1px solid var(--ink)!important}
+/* consistency pass */
+.cat,.vw,.bk{background-color:color-mix(in srgb,var(--bg) 84%,transparent)!important;background-image:none!important}
+.vw{background-color:color-mix(in srgb,var(--bg) 93%,transparent)!important}
+.vf{background:color-mix(in srgb,var(--block) 70%,transparent)!important}
+.cat .ctop,.bk .bkbar{background-color:color-mix(in srgb,var(--bg) 72%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+#pagewrap{transition:visibility 0s}
+body.ov #pagewrap{visibility:hidden}
+body.stack #cin,body.stack #cat .ctop{visibility:hidden}
+/* one accent, square controls */
+button.xbtn{border-radius:0!important;background:none!important;border:1px solid var(--ink)!important;color:var(--ink)!important}
+button.xbtn:hover{background:var(--ink)!important;color:var(--bg)!important}
+button.seg{border-width:1px!important;border-radius:0!important}
+button.seg.sr2{border-left:1px dashed var(--ink)!important}
+.navtoggle{border:1px solid var(--ink)!important;border-radius:0!important}
+.navtoggle:hover{background:var(--ink);color:var(--bg)!important}
+.sn-lang button,.sn-tg button,.sn-tg .sn-link{border-radius:0!important;border-width:1px!important;border-style:solid!important}
+.sn-lang button:not([aria-pressed=true]){border-color:color-mix(in srgb,var(--ink) 35%,transparent)!important}
+.sn-tg button:hover,.sn-tg .sn-link:hover,.sn-lang button:hover{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+.sn-item:hover,.sn-item:focus-visible{background-color:var(--o)!important}
+.sn-item:hover .sn-l,.sn-item:focus-visible .sn-l,.sn-item:hover .sn-n,.sn-item:focus-visible .sn-n,.sn-item:hover .sn-arr{color:#111!important}
+.ab .topen i{border-radius:0!important;background:none!important;border:1px solid var(--ink);color:var(--ink)!important;width:24px!important;height:24px!important;font-size:15px!important}
+.ab .itile:hover .topen i{background:var(--ink)!important;color:var(--bg)!important;transform:none!important}
+.ab .ic::before,.cab .blk .sq{border-radius:0}
 /* desktop top nav */
 :root{--g:#1f9a4a;--r:#ff2a14}
 .tnav,.tctl{display:none}
@@ -727,9 +750,9 @@ button.xbtn:hover svg{stroke-width:2.2!important}
 
 <style>
 ::selection{color:var(--hover);background:color-mix(in srgb,var(--hover) 9%,transparent);text-decoration:underline wavy var(--hover);text-decoration-thickness:1.5px;text-underline-offset:.22em;text-decoration-skip-ink:none}
-:root{--mono:"JetBrains Mono","Noto Kufi Arabic",ui-monospace,Menlo,monospace;--blue:light-dark(#0019ff,#6e86ff);--hover:var(--blue);--red:light-dark(#c1440e,#ff5a2e);--serif:"Times New Roman",Times,"Liberation Serif",serif}
-:root[data-theme=dark]{--hover:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hover:#fff}}
+:root{--mono:"JetBrains Mono","Noto Kufi Arabic",ui-monospace,Menlo,monospace;--blue:light-dark(#d9431c,#ff6a45);--hover:var(--blue);--red:light-dark(#c1440e,#ff5a2e);--serif:"Times New Roman",Times,"Liberation Serif",serif}
+:root[data-theme=dark]{--hover:var(--blue)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hover:var(--blue)}}
 h1,h2,h3,.ctop{letter-spacing:-.02em}
 .ctop{font-family:var(--mono)}
 h1,h2,h3{font-family:var(--mono);font-weight:500}
@@ -1227,8 +1250,11 @@ function syncNavActive(){
  const openId=il.classList.contains("open")?"intBtn":ab.classList.contains("open")?"aboutBtn":ct.classList.contains("open")?"contactBtn":cat.classList.contains("open")?null:"homeBtn";
  document.querySelectorAll(".sn-item").forEach(b=>b.classList.toggle("active",b.id===openId));
  if(typeof syncTop==="function")syncTop();
+ const ov=[cat,il,ab,ct].some(x=>x.classList.contains("open"));document.body.classList.toggle("ov",ov);
+ const lid=cat.classList.contains("open")&&cur?cur.id:null;document.querySelectorAll("#bgx div[data-id]").forEach(d=>d.classList.toggle("on",d.dataset.id===(ov?lid:(typeof focusId!=="undefined"?focusId:null))));
 }
 function syncTop(){const openId=il.classList.contains("open")?"intBtn":ab.classList.contains("open")?"aboutBtn":ct.classList.contains("open")?"contactBtn":"homeBtn";document.querySelectorAll(".tnav button").forEach(b=>{const on=b.dataset.go===openId;b.classList.toggle("active",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")})}
+(function(){const st=()=>document.body.classList.toggle("stack",$("#bk").classList.contains("open")||$("#vw").classList.contains("open"));const mo=new MutationObserver(st);mo.observe($("#bk"),{attributes:true,attributeFilter:["class"]});mo.observe($("#vw"),{attributes:true,attributeFilter:["class"]})})();
 function setNavOpen(on){document.body.classList.toggle("nav-open",on);$("#navToggle").setAttribute("aria-expanded",String(on))}
 $("#navToggle").addEventListener("click",()=>setNavOpen(true));
 $("#navClose").addEventListener("click",()=>setNavOpen(false));
