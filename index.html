@@ -1515,10 +1515,23 @@ syncNavActive();
 .egg{position:fixed;inset:0;z-index:200;display:none;color:#f3eef6;font-family:var(--mono);overflow:hidden;background:#05030a}
 .egg.on{display:block}
 .egg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.egg-rays{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,rgba(255,170,210,.14) 0 4deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);opacity:0;transform:scale(.4) rotate(0);pointer-events:none}
+.egg-rays{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(from 0deg,rgba(150,190,255,.045) 0 3deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);opacity:0;transform:scale(.4) rotate(0);pointer-events:none}
 .egg.reveal .egg-rays{opacity:1;transform:scale(1);transition:opacity 1s ease,transform 1.4s cubic-bezier(.16,1,.3,1);animation:eggSpin 40s linear infinite}
 @keyframes eggSpin{to{rotate:360deg}}
-.egg-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,230,245,.95),rgba(255,140,190,.25) 30%,transparent 60%);opacity:0;pointer-events:none}
+.egg-planet{position:absolute;left:50%;top:70%;width:220vmax;height:220vmax;margin-left:-110vmax;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 50% 0%,#1d4fd6 0,#163fb8 4%,#0b2680 11%,#061654 22%,#030b2c 36%,#01040f 55%);
+ box-shadow:0 0 2.2vmax .5vmax rgba(110,165,255,.75),0 0 9vmax 2.5vmax rgba(45,110,255,.42),0 0 26vmax 8vmax rgba(25,70,230,.22),inset 0 1.2vmax 2.4vmax rgba(150,195,255,.5),inset 0 4vmax 10vmax rgba(60,120,255,.25);
+ opacity:0;transform:translateY(30vh);transition:opacity 1.6s ease,transform 2.2s cubic-bezier(.16,1,.3,1)}
+.egg-planet::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:.7;
+ background:radial-gradient(1.5px 1.5px at 12% 7%,#ffe7b0 50%,transparent),radial-gradient(1.5px 1.5px at 30% 4%,#fff1c7 50%,transparent),radial-gradient(2px 2px at 44% 3%,#ffe2a0 50%,transparent),radial-gradient(1.5px 1.5px at 58% 4.5%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 70% 6%,#ffe7b0 50%,transparent),radial-gradient(2px 2px at 36% 6%,#ffeab8 50%,transparent),radial-gradient(1.5px 1.5px at 52% 7%,#ffe7b0 50%,transparent),radial-gradient(1.5px 1.5px at 64% 9%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 24% 9%,#ffe2a0 50%,transparent),radial-gradient(1.5px 1.5px at 80% 10%,#ffe7b0 50%,transparent)}
+.egg.reveal .egg-planet{opacity:1;transform:none}
+.egg-grain,.egg-paper{position:absolute;inset:-60px;pointer-events:none;z-index:3}
+.egg-grain{filter:contrast(1.3);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;opacity:.85;mix-blend-mode:overlay;animation:eggGrain .5s steps(4) infinite}
+.egg-paper{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .48 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");background-size:600px;opacity:.55;mix-blend-mode:soft-light}
+.egg-vig{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%);box-shadow:inset 0 0 120px rgba(0,0,0,.6)}
+@keyframes eggGrain{0%{transform:translate(0,0)}25%{transform:translate(-18px,12px)}50%{transform:translate(14px,-20px)}75%{transform:translate(-10px,-8px)}100%{transform:translate(0,0)}}
+.egg-front{filter:contrast(1.06) saturate(.92)}
+.egg-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(225,238,255,.95),rgba(80,140,255,.3) 30%,transparent 62%);opacity:0;pointer-events:none}
 .egg.reveal .egg-flash{animation:eggFlash 1.1s ease-out forwards}
 @keyframes eggFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
 .egg-stage{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,70px);padding:70px clamp(20px,6vw,90px) 40px;pointer-events:none}
@@ -1532,7 +1545,7 @@ syncNavActive();
 .egg-front{transform:translateZ(calc(var(--d)/2));background:#111 center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .egg-front::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 70%,rgba(0,0,0,.25));border-right:1px solid rgba(255,255,255,.25)}
 .egg-front::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 62%,rgba(255,255,255,.14) 72%,rgba(255,255,255,0) 82%);mix-blend-mode:screen;pointer-events:none}
-.egg-back{transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:linear-gradient(160deg,#2a0f1f,#0e0714);display:flex;flex-direction:column;justify-content:space-between;padding:8%;font-size:clamp(9px,1.4vmin,12px);letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.egg-back{transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:linear-gradient(160deg,#0f2160,#030714);display:flex;flex-direction:column;justify-content:space-between;padding:8%;font-size:clamp(9px,1.4vmin,12px);letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .egg-back b{font-family:var(--disp);font-size:clamp(18px,3.6vmin,30px);letter-spacing:-.02em;line-height:1}
 .egg-back ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:rgba(243,238,246,.75)}
 .egg-edge{background:linear-gradient(90deg,#c9c2cc,#f5f2f6 40%,#a8a1ab);position:absolute}
@@ -1545,7 +1558,7 @@ syncNavActive();
 .egg-shadow{width:70%;height:30px;margin:34px auto 0;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);filter:blur(4px)}
 .egg-info{pointer-events:auto;max-width:440px;opacity:0;transform:translateY(16px)}
 .egg.info .egg-info{opacity:1;transform:none;transition:opacity .8s ease .2s,transform 1s cubic-bezier(.16,1,.3,1) .2s}
-.egg-k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ff9ac4}
+.egg-k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9cc2ff}
 .egg-info h2{font-family:var(--disp);font-weight:500;font-size:clamp(32px,4.6vw,64px);line-height:.92;letter-spacing:-.035em;margin:14px 0 18px;text-transform:uppercase}
 .egg-info h2 sup{font-size:.35em;vertical-align:top;margin-left:2px}
 .egg-info dl{margin:0 0 18px;border-top:1px solid rgba(255,255,255,.25)}
@@ -1553,21 +1566,22 @@ syncNavActive();
 .egg-info dt{color:rgba(243,238,246,.55);text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
 .egg-info dd{margin:0}
 .egg-info p{font-family:var(--disp);font-size:15px;line-height:1.5;color:rgba(243,238,246,.82);margin:0 0 16px}
-.egg-hint{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,238,246,.5)}
-.egg-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,40px);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,238,246,.6);z-index:2;opacity:0;transition:opacity .6s}
+.egg-hint{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,238,246,.78);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.egg-top{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,40px);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,238,246,.6);z-index:2;opacity:0;transition:opacity .6s}
 .egg.info .egg-top{opacity:1}
 .egg-x{width:36px;height:36px;border:1px solid rgba(243,238,246,.6);background:none;color:#f3eef6;display:grid;place-items:center;cursor:pointer}
 .egg-x:hover{background:#f3eef6;color:#0b0610}
 .egg-x svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.6;fill:none}
 @media(max-width:860px){.egg-stage{grid-template-columns:1fr;align-content:center;gap:24px;padding:64px 22px 28px;overflow:auto}.egg-case{--s:min(70vw,340px)}.egg-info{justify-self:center;text-align:left}.egg-info h2{font-size:clamp(30px,9vw,44px)}}
-@media(prefers-reduced-motion:reduce){.egg.reveal .egg-case{animation-duration:.01s}.egg.reveal .egg-rays{animation:none}}
+@media(prefers-reduced-motion:reduce){.egg.reveal .egg-case{animation-duration:.01s}.egg.reveal .egg-rays,.egg-grain{animation:none}}
 </style>
 <script>
 (function(){
 const IMG="art/paracetamol-concept.webp",WORD="paracetamol";
 const el=document.createElement("div");el.className="egg";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","PARACETAMOL concept, hidden piece");
-el.innerHTML=`<canvas aria-hidden="true"></canvas><div class="egg-rays" aria-hidden="true"></div><div class="egg-flash" aria-hidden="true"></div>
+el.innerHTML=`<canvas aria-hidden="true"></canvas><div class="egg-planet" aria-hidden="true"></div><div class="egg-rays" aria-hidden="true"></div><div class="egg-flash" aria-hidden="true"></div>
 <div class="egg-top"><span>Hidden file // found</span><button class="egg-x" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="egg-grain" aria-hidden="true"></div><div class="egg-paper" aria-hidden="true"></div><div class="egg-vig" aria-hidden="true"></div>
 <div class="egg-stage"><div class="egg-scene"><div class="egg-case">
 <div class="egg-f egg-front" style="background-image:url(${IMG})"></div>
 <div class="egg-f egg-back"><span>PRCTML // C8H9NO2</span><div><b>PARACETAMOL™<br>CONCEPT</b></div><ol><li>01 — Unreleased</li><li>02 — Found, not shown</li><li>03 — Dose: one</li></ol><span>Fuzool · Hyderabad, Sindh</span></div>
@@ -1586,16 +1600,16 @@ function seed(){stars=Array.from({length:520},()=>({x:(Math.random()*2-1),y:(Mat
 const lerp=(a,b,t)=>a+(b-a)*t;
 function bg(t){const k=(Math.sin(t*.00035)+1)/2,j=(Math.cos(t*.00027)+1)/2;
  const g=ctx.createRadialGradient(W*(.35+.3*k),H*(.4+.2*j),0,W/2,H/2,Math.max(W,H)*.8);
- g.addColorStop(0,`rgb(${lerp(46,22,k)|0},${lerp(10,14,k)|0},${lerp(40,52,k)|0})`);
- g.addColorStop(.5,`rgb(${lerp(16,8,j)|0},${lerp(6,10,j)|0},${lerp(24,30,j)|0})`);
- g.addColorStop(1,"rgb(4,3,8)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ g.addColorStop(0,`rgb(${lerp(8,14,k)|0},${lerp(18,12,k)|0},${lerp(58,46,k)|0})`);
+ g.addColorStop(.5,`rgb(${lerp(3,6,j)|0},${lerp(6,5,j)|0},${lerp(20,24,j)|0})`);
+ g.addColorStop(1,"rgb(1,2,6)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
 function frame(t){if(!open)return;const e=t-t0;
- const warp=e<2400?Math.min(1,e/700)*(1-Math.max(0,e-1500)/900*.8):.2;
- const sp=RM?.002:.004+warp*.06;
+ const warp=e<2400?Math.min(1,e/700)*(1-Math.max(0,e-1500)/900*.95):0;
+ const sp=RM?.0006:.0006+warp*.06;
  bg(t);ctx.save();ctx.translate(W/2,H/2);
  for(const s of stars){s.pz=s.z;s.z-=sp;if(s.z<=.02){s.x=Math.random()*2-1;s.y=Math.random()*2-1;s.z=1;s.pz=1}
   const f=Math.min(W,H)*.6,x=s.x/s.z*f,y=s.y/s.z*f,px=s.x/s.pz*f,py=s.y/s.pz*f,a=Math.min(1,(1-s.z)*1.4);
-  ctx.strokeStyle=`rgba(${230},${210},${235},${a})`;ctx.lineWidth=Math.max(.6,(1-s.z)*2.2)*dpr;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke()}
+  ctx.strokeStyle=`rgba(225,236,255,${a})`;ctx.lineWidth=Math.max(.6,(1-s.z)*2.2)*dpr;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke()}
  ctx.restore();raf=requestAnimationFrame(frame)}
 // drag to rotate
 let rx=0,ry=0,vx=0,vy=0,drag=false,lx=0,ly=0,idle=0;
