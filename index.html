@@ -615,6 +615,18 @@ button.xbtn:hover svg{stroke-width:2.2!important}
 .tctl .tlang button[aria-pressed=true]{color:var(--ink)!important;border-top-color:var(--g)!important}
 .tctl .tlang button:hover,.tctl .tlang button:focus-visible{border-top-color:var(--r)!important;color:var(--ink)!important}
 @media(min-width:901px){.tnav button,.tctl .tlang button[lang=en]{text-transform:uppercase;letter-spacing:-.035em!important;font-weight:500!important}.tnav button.active{font-weight:600!important}}
+@media(min-width:901px){
+ .tnav{gap:clamp(18px,2.2vw,34px)}
+ .tnav button,.tctl .tlang button,.tico{border-top:none!important;padding:0!important}
+ .tnav button{font-size:16px!important;color:var(--ink)!important;opacity:.45;transition:opacity .35s}
+ .tnav button:hover,.tnav button:focus-visible,.tnav button.active{opacity:1}
+ .tnav button.active{font-weight:500!important}
+ .tctl .tlang button{font-size:14px!important;opacity:.45;transition:opacity .35s}
+ .tctl .tlang button[aria-pressed=true],.tctl .tlang button:hover{opacity:1}
+ .tico{opacity:.6;transition:opacity .35s}.tico:hover,.tico:focus-visible{opacity:1}
+ .tico svg{width:17px!important;height:17px!important}
+}
+@media(min-width:901px) and (max-width:1100px){.tnav button{font-size:14px!important}}
 @media(min-width:901px) and (max-width:1100px){.tnav button{font-size:12px}.tlang{gap:9px}}
 </style>
 <section class="cat" id="contact" role="dialog" aria-modal="true" aria-labelledby="cttitle">
