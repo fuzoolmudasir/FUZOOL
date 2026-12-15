@@ -1523,7 +1523,7 @@ syncNavActive();
 .egg.reveal .egg-flash{animation:eggFlash 1.1s ease-out forwards}
 @keyframes eggFlash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
 .egg-stage{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
-.egg-scene{perspective:1500px;pointer-events:auto;touch-action:none;cursor:grab;margin-top:-4vh}
+.egg-scene{perspective:1500px;pointer-events:auto;touch-action:none;cursor:grab;margin-top:4vh}
 .egg-scene:active{cursor:grabbing}
 .egg-case{--s:min(50vmin,440px);--d:calc(var(--s)*.085);width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:scale(0) rotateY(-540deg);opacity:0}
 .egg.reveal .egg-case{animation:eggPop 1.6s cubic-bezier(.2,1.2,.35,1) forwards}
@@ -1545,6 +1545,8 @@ syncNavActive();
 .egg.reveal .egg-glow{opacity:1}
 .egg-shadow{width:78%;height:38px;margin:calc(var(--s,300px)*.0 + 46px) auto 0;background:radial-gradient(ellipse,rgba(0,0,0,.85),rgba(0,0,0,.35) 45%,transparent 72%);filter:blur(6px);opacity:0;transition:opacity 1.2s .6s}
 .egg.reveal .egg-shadow{opacity:1}
+.egg-h{position:absolute;left:0;right:0;top:clamp(34px,7vh,72px);z-index:3;margin:0;text-align:center;font-family:var(--disp);font-weight:500;font-size:clamp(34px,6.4vw,96px);line-height:.9;letter-spacing:-.04em;text-transform:uppercase;color:#f4f6fb;text-shadow:0 2px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(-14px);pointer-events:none}
+.egg.reveal .egg-h{opacity:1;transform:none;transition:opacity 1.2s ease .5s,transform 1.4s cubic-bezier(.16,1,.3,1) .5s}
 .egg-x{position:absolute;top:18px;right:clamp(18px,3vw,36px);z-index:5;width:38px;height:38px;border:1px solid rgba(240,244,255,.55);background:rgba(0,0,0,.25);color:#eef3ff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .6s,background .2s,color .2s}
 .egg.reveal .egg-x{opacity:1}
 .egg-x:hover{background:#eef3ff;color:#050a1c}
@@ -1559,6 +1561,7 @@ syncNavActive();
 const IMG="art/paracetamol-concept.webp",WORD="paracetamol";
 const el=document.createElement("div");el.className="egg";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","PARACETAMOL concept, hidden piece");
 el.innerHTML=`<canvas class="egg-bg" aria-hidden="true"></canvas><canvas class="egg-fg" aria-hidden="true"></canvas><div class="egg-flash" aria-hidden="true"></div>
+<h2 class="egg-h">Upcoming</h2>
 <div class="egg-stage"><div class="egg-scene"><div class="egg-case"><div class="egg-glow" aria-hidden="true"></div>
 <div class="egg-f egg-front" role="img" aria-label="PARACETAMOL concept artwork" style="background-image:url(${IMG})"></div>
 <div class="egg-f egg-back"></div>
