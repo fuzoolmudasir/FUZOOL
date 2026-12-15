@@ -532,6 +532,7 @@ button.ico:focus-visible{outline:1px solid var(--rule);outline-offset:-1px}
 .ab-12{padding-right:0!important}
 @media(max-width:860px){.ab-facts,.ab-6+.ab-6,.ab-5+.ab-7{border-left:none!important;padding-left:0!important}}
 /* display type for headings */
+.ab h1{font-size:clamp(30px,4.8vw,64px)!important}
 :root{--disp:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue","Noto Kufi Arabic",Arial,sans-serif;font-optical-sizing:auto}
 h1,h2,h3,.ab h1,.sr h2,.ab-sf,.cab .cab-q{font-family:var(--disp)!important}
 h1,.ab h1{letter-spacing:-.045em!important}
@@ -1212,7 +1213,7 @@ const FACES={
  "RAVEN & R-MN":[{who:"Raven",how:"classified"},{who:"R-MN",how:"classified"}]
 };
 const fhash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return "0x"+(h>>>0).toString(16).toUpperCase().padStart(8,"0")};
-function profTag(p){const f=FACES[p.t];if(!f)return"";const exp=f.every(x=>x.exp);
+function profTag(p){return"";const f=FACES[p.t];if(!f)return"";const exp=f.every(x=>x.exp);
  return `<span class="prof" aria-hidden="true"><span class="pl">&gt; scan ${esc(fhash(p.t))}</span>${f.slice(0,2).map(x=>`<span class="pl"><b>subj</b>${esc(x.who)}</span><span class="pl"><b>face</b><em class="${x.exp?"ok":""}">${x.exp?"exposed":"concealed"}</em>${x.exp?"":" :: "+esc(x.how)}</span>`).join("")}<span class="pl"><b>id</b>${exp?"match 100%":"no match // protected"}</span></span><i class="brk tl"></i><i class="brk tr"></i><i class="brk bl"></i><i class="brk br"></i><i class="scan"></i>`}
 const blk=(p,i)=>p.soon?`<button class="blk" data-k="${p.k}"><div class="sq"><div class="txt"><b>${esc(p.t)}</b><span>${esc(p.g)}<br>In the studio</span></div></div><div class="bt"><b>${esc(p.t)}</b><span>Not yet released</span></div></button>`
  :`<button class="blk" data-k="${p.k}"><div class="sq"><img alt="${esc(p.t)}" loading="lazy" decoding="async" src="${src(p)}">${profTag(p)}</div><div class="bt"><b>${esc(p.t)}</b><span>${esc(p.g)}${p.credit?" · "+esc(p.credit):""}</span></div></button>`;
@@ -1360,7 +1361,7 @@ function vShow(){const p=cur.list[vk],eds=p.img?[p.img,...(p.alts||[])]:[];
  $("#ve").innerHTML=eds.length>1?eds.map((k,i)=>`<button class="${i===ve?"on":""}" data-e="${i}" aria-label="Edition ${i+1}"><img alt="" src="${IMG(k)}"></button>`).join(""):"";
  $("#vp").hidden=$("#vx").hidden=false;vProf(p)}
 let vpT=0;
-function vProf(p){const el=$("#vprof");clearInterval(vpT);const f=p&&!p.soon&&FACES[p.t];if(!f){el.hidden=true;el.textContent="";return}
+function vProf(p){const el=$("#vprof");clearInterval(vpT);const f=false&&p&&!p.soon&&FACES[p.t];if(!f){el.hidden=true;el.textContent="";return}
  const pad=(s,n)=>(s+" ".repeat(n)).slice(0,n);
  const lines=["FZL//PROFILER v2.6","> scan --target \""+p.t+"\"",""];
  f.forEach((x,i)=>{const n="["+String(i+1).padStart(2,"0")+"] ";lines.push(n+pad("SUBJECT",10)+x.who.toUpperCase());if(x.id)lines.push("     "+pad("FILE",10)+x.id.toUpperCase());lines.push("     "+pad("FACE",10)+(x.exp?"EXPOSED":"CONCEALED"));lines.push("     "+pad("METHOD",10)+x.how.toUpperCase());lines.push("")});
