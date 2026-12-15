@@ -704,7 +704,7 @@ button.seg.sr2{border-left:1px dashed var(--ink)!important}
 .ab-list li.flip b::after{content:" ↗";font-weight:300;color:var(--o)}
 .flipbox{position:fixed;left:0;top:0;z-index:90;width:clamp(220px,22vw,340px);pointer-events:none;opacity:0;transform:translate(-50%,-50%);transition:opacity .12s}
 .flipbox.on{opacity:1}
-.flipbox img{display:block;width:100%;height:auto;box-shadow:0 18px 50px rgba(0,0,0,.35);outline:1px solid rgba(0,0,0,.15)}
+.flipbox img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 28px rgba(0,0,0,.35))}
 .flipbox.vid{width:clamp(280px,26vw,420px);aspect-ratio:16/9;background:#000 center/cover no-repeat;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .flipbox img[hidden]{display:none!important}
 .flipbox.vid{overflow:hidden}
@@ -822,7 +822,7 @@ body.ov .blue{visibility:hidden}
       <li class="flip" data-yt="tyF9lEM8QsY" tabindex="0" role="link" aria-label="Ali Soomro, B.I.TT EP. Opens on YouTube"><b>Ali Soomro</b><span data-t>B.I.TT EP: five thumbnails, full creative ownership</span></li>
       <li class="flip" data-yt="6VysbsmS6Gs" tabindex="0" role="link" aria-label="Danish Roomi, ASRA, music video typography. Opens on YouTube"><b>Danish Roomi</b><span data-t>"ASRA": music video typography</span></li>
       <li class="flip" data-flip="hoor"><b>Daniyal Omar × CGF</b><span><span data-t>"Hoor": cover art</span> <em class="wyrd">with Wyrd Co.</em></span></li>
-      <li><b>Wyrd Co.</b><span data-t>Branding, merch and sticker sheets</span></li>
+      <li class="flip" data-flip="wyrd"><b>Wyrd Co.</b><span data-t>Branding, merch and sticker sheets</span></li>
      </ol></section>
     <section class="ab-cell ab-6" id="st-process"><span class="ab-k" data-t>03 — Process</span>
      <p data-t>Every project starts from a short brief. Three distinct directions come back first, each with its own idea rather than three versions of one look. One is chosen and developed to finish, then delivered in the formats the release needs: streaming cover, posters and social cuts.</p></section>
@@ -1318,7 +1318,7 @@ const st=$("#studio");let stFocus=null;
 const FEATURED=null; /* {title,client,role,year,img,note} */
 function renderFeat(){const el=$("#st-feat");if(!FEATURED){el.hidden=true;return}const f=FEATURED;el.hidden=false;el.innerHTML=`<span class="ab-k">${t("01 — Featured")}</span><div class="stf-wrap"><img src="${f.img}" alt="${esc(f.title)}" loading="lazy"><div><h2>${esc(f.title)}</h2><p>${esc(f.client)} · ${esc(f.role)} · ${esc(f.year)}</p>${f.note?`<p>${esc(f.note)}</p>`:""}</div></div>`}
 renderFeat();
-(function(){const FLIP={uzair:["01-karachi","03-lahore","04-karachi-nov","02-karachi-tickets","05-vip-invite","06-live","07-live-dark"].map(f=>`art/uzair/${f}-t.webp`),alemam:["art/work/alemam-ekdammast-t.webp"],hoor:["art/work/hoor-cover-t.webp","art/work/hoor-visual-t.webp"],hashim:["art/work/hashim-forthepresident-t.webp"]};
+(function(){const FLIP={uzair:["01-karachi","03-lahore","04-karachi-nov","02-karachi-tickets","05-vip-invite","06-live","07-live-dark"].map(f=>`art/uzair/${f}-t.webp`),alemam:["art/work/alemam-ekdammast-t.webp"],hoor:["art/work/hoor-cover-t.webp","art/work/hoor-visual-t.webp"],hashim:["art/work/hashim-forthepresident-t.webp"],wyrd:["wyrd-matchbox","wyrd-sticker","wyrd-ul-shaam","wyrd-company","wyrd-hiring"].map(f=>`art/work/${f}-t.webp`)};
 const box=document.createElement("div");box.className="flipbox";box.setAttribute("aria-hidden","true");box.innerHTML='<img alt="">';document.body.appendChild(box);
 const img=box.firstChild;const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;let timer=null,i=0,list=[];
 let loaded=false;const preload=()=>{if(loaded)return;loaded=true;Object.values(FLIP).flat().forEach(f=>{new Image().src=f})};
