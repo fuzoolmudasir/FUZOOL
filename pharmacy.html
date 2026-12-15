@@ -80,10 +80,7 @@ body.viewing .hud,body.viewing .hint{opacity:0;transition-delay:0s}
 @keyframes xpb{0%{left:-30px}100%{left:130px}}
 .xp-welcome{background:linear-gradient(#00309c 0 9%,#5a7edc 9% 9.4%,#5a7edc 9.4%,#6e8fe6 45%,#5a7edc 90.6%,#f39431 90.6% 91%,#00309c 91%);color:#fff}
 .xp-welcome b{font:italic 700 46px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 2px 3px rgba(0,0,0,.4)}
-.xp-desk{position:absolute;left:0;right:0;top:0;bottom:30px;overflow:hidden;
- background:radial-gradient(ellipse 70% 28% at 72% 22%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%),radial-gradient(ellipse 40% 14% at 20% 14%,rgba(255,255,255,.7),rgba(255,255,255,0) 60%),radial-gradient(ellipse 30% 10% at 48% 30%,rgba(255,255,255,.5),rgba(255,255,255,0) 60%),linear-gradient(#1c5fd4 0%,#4c8fe8 35%,#a9cdf2 62%,#d7e9f8 70%)}
-.xp-desk::before{content:"";position:absolute;left:-30%;right:-10%;top:58%;height:120%;border-radius:50%/40%;background:radial-gradient(ellipse at 35% 10%,#7fcf3a,#4f9a22 40%,#2f6d12 80%)}
-.xp-desk::after{content:"";position:absolute;left:35%;right:-40%;top:66%;height:120%;border-radius:50%/45%;background:radial-gradient(ellipse at 40% 8%,#8fdc44,#5aa628 40%,#3a7a18 80%);box-shadow:0 -8px 30px rgba(255,255,255,.12)}
+.xp-desk{position:absolute;left:0;right:0;top:0;bottom:30px;overflow:hidden;background:#1a0d06 center/cover no-repeat;image-rendering:auto}
 .xp-icons{position:absolute;left:8px;top:8px;bottom:8px;z-index:1;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:6px}
 .xp-ico{width:78px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;text-align:center;cursor:default;border:1px dotted transparent}
 .xp-ico svg,.xp-ico img{width:40px;height:40px;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.35))}
@@ -191,7 +188,7 @@ body.viewing .hud,body.viewing .hint{opacity:0;transition-delay:0s}
  <div class="vnav"><button id="vp" aria-label="Previous box">←</button><button id="vnx" aria-label="Next box">→</button></div>
 </div>
 <div id="xp" aria-label="Fuzool XP laptop"></div>
-<script id="assets" type="application/json">{"p-cover": "art/hq/p-cover_m.webp", "p-c8": "art/hq/p-c8_m.webp", "p-res": "art/hq/p-res_m.webp", "p-bug": "art/hq/p-bug_m.webp", "v2-cover": "art/hq/v2-cover_m.webp", "v2-bagh": "art/hq/v2-bagh_m.webp", "v2-expiry": "art/hq/v2-expiry_m.webp", "v2-last": "art/hq/v2-last_m.webp", "concept": "art/paracetamol-concept.webp", "sky": "art/space-bg.webp", "moon": "art/moon-galileo.webp", "c-cover": "art/hq/cover_m.webp", "c-prctml": "art/hq/prctml_m.webp", "c-avg": "art/hq/avg_m.webp", "c-lost": "art/hq/lost_m.webp", "c-lost-b": "art/hq/lost-b_m.webp", "c-ffh": "art/hq/ffh_m.webp", "c-ffh-b": "art/hq/ffh-b_m.webp", "c-ffh-c": "art/hq/ffh-c_m.webp", "c-ffh-d": "art/hq/ffh-d_m.webp", "c-click": "art/hq/click_m.webp", "c-click-b": "art/hq/click-b_m.webp", "c-moved": "art/hq/moved_m.webp", "c-moved-b": "art/hq/moved-b_m.webp", "c-moved-c": "art/hq/moved-c_m.webp", "c-nimo": "art/hq/nimo_m.webp", "c-nimo-b": "art/hq/nimo-b_m.webp", "c-canvas": "art/hq/canvas_m.webp", "c-canvas-b": "art/hq/canvas-b_m.webp", "c-sisters": "art/hq/sisters_m.webp", "c-sisters-b": "art/hq/sisters-b_m.webp", "c-d1": "art/hq/d1.webp", "c-d2": "art/hq/d2.webp", "c-d3": "art/hq/d3.webp", "c-d4": "art/hq/d4.webp", "c-deluxe": "art/caterpillar-deluxe.webp"}</script>
+<script id="assets" type="application/json">{"p-cover": "art/hq/p-cover_m.webp", "p-c8": "art/hq/p-c8_m.webp", "p-res": "art/hq/p-res_m.webp", "p-bug": "art/hq/p-bug_m.webp", "v2-cover": "art/hq/v2-cover_m.webp", "v2-bagh": "art/hq/v2-bagh_m.webp", "v2-expiry": "art/hq/v2-expiry_m.webp", "v2-last": "art/hq/v2-last_m.webp", "concept": "art/paracetamol-concept.webp", "sky": "art/space-bg.webp", "moon": "art/moon-galileo.webp", "c-cover": "art/hq/cover_m.webp", "c-prctml": "art/hq/prctml_m.webp", "c-avg": "art/hq/avg_m.webp", "c-lost": "art/hq/lost_m.webp", "c-lost-b": "art/hq/lost-b_m.webp", "c-ffh": "art/hq/ffh_m.webp", "c-ffh-b": "art/hq/ffh-b_m.webp", "c-ffh-c": "art/hq/ffh-c_m.webp", "c-ffh-d": "art/hq/ffh-d_m.webp", "c-click": "art/hq/click_m.webp", "c-click-b": "art/hq/click-b_m.webp", "c-moved": "art/hq/moved_m.webp", "c-moved-b": "art/hq/moved-b_m.webp", "c-moved-c": "art/hq/moved-c_m.webp", "c-nimo": "art/hq/nimo_m.webp", "c-nimo-b": "art/hq/nimo-b_m.webp", "c-canvas": "art/hq/canvas_m.webp", "c-canvas-b": "art/hq/canvas-b_m.webp", "c-sisters": "art/hq/sisters_m.webp", "c-sisters-b": "art/hq/sisters-b_m.webp", "c-d1": "art/hq/d1.webp", "c-d2": "art/hq/d2.webp", "c-d3": "art/hq/d3.webp", "c-d4": "art/hq/d4.webp", "c-deluxe": "art/caterpillar-deluxe.webp", "wall": "art/xp-wallpaper.jpg"}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -471,9 +468,7 @@ const darkA=new THREE.MeshStandardMaterial({color:'#2c2f35',metalness:.4,roughne
 LAP.position.set(CT.x-1.0,CT.h+.002,CT.z-.04);LAP.rotation.y=.42;room.add(LAP);
 function drawScreen(state){const x=SCR.getContext('2d'),w=SCR.width,h=SCR.height;
  if(state==='off'){x.fillStyle='#050608';x.fillRect(0,0,w,h);scrTex.needsUpdate=true;return}
- const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#1c5fd4');g.addColorStop(.4,'#4c8fe8');g.addColorStop(.7,'#cfe5f8');x.fillStyle=g;x.fillRect(0,0,w,h);
- x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(w*.7,h*.2,w*.28,h*.07,0,0,7);x.fill();
- x.fillStyle='#4f9a22';x.beginPath();x.ellipse(w*.3,h*1.05,w*.8,h*.48,0,0,7);x.fill();x.fillStyle='#6cbc2e';x.beginPath();x.ellipse(w*.85,h*1.12,w*.6,h*.46,0,0,7);x.fill();
+ x.fillStyle='#1a0d06';x.fillRect(0,0,w,h);if(WALL.complete&&WALL.naturalWidth){const k=Math.max(w/WALL.naturalWidth,h/WALL.naturalHeight),dw=WALL.naturalWidth*k,dh=WALL.naturalHeight*k;x.drawImage(WALL,(w-dw)/2,(h-dh)/2,dw,dh)}
  x.font='600 15px Tahoma,sans-serif';x.textAlign='center';
  [['My Computer','#d8dde6'],['Recycle Bin','#c9d2dc'],['readme.txt','#ffffff']].forEach(([n,c],i)=>{x.fillStyle=c;x.fillRect(30,24+i*86,46,40);x.fillStyle='#2b4a7a';x.fillRect(36,30+i*86,34,24);x.fillStyle='#fff';x.shadowColor='#000';x.shadowBlur=3;x.fillText(n,53,82+i*86);x.shadowBlur=0});
  const tb=x.createLinearGradient(0,h-32,0,h);tb.addColorStop(0,'#3168d5');tb.addColorStop(.2,'#2663e0');tb.addColorStop(1,'#1941a5');x.fillStyle=tb;x.fillRect(0,h-32,w,32);
@@ -482,7 +477,7 @@ function drawScreen(state){const x=SCR.getContext('2d'),w=SCR.width,h=SCR.height
  if(state==='usb'){x.fillStyle='#ffffe1';x.strokeStyle='#000';x.lineWidth=1.5;x.beginPath();x.roundRect(w-330,h-140,315,92,8);x.fill();x.stroke();
   x.fillStyle='#000';x.font='700 15px Tahoma';x.fillText('Found New Hardware',w-312,h-112);x.font='14px Tahoma';x.fillText('CATERPILLAR (E:) is ready to use.',w-312,h-88);x.fillText('Click the laptop to open it.',w-312,h-66)}
  scrTex.needsUpdate=true}
-drawScreen('desk');
+const WALL=new Image();WALL.onload=()=>{if(!usbIn)drawScreen('desk');else drawScreen('usb')};WALL.src=A['wall'];drawScreen('desk');
 /* pen drive */
 const USB=new THREE.Group();USB.userData.role='usb';
 {const lb=cv(256,64,(x,w,h)=>{x.fillStyle='#e6abe0';x.fillRect(0,0,w,h);x.fillStyle='#14161a';x.font='700 30px "JetBrains Mono"';x.textBaseline='middle';x.fillText('CATERPILLAR',10,h/2+2);x.fillStyle='#76b363';x.fillRect(0,h-8,w,8)});
@@ -610,7 +605,7 @@ root.innerHTML=`<div class="xp-desk"><div class="xp-icons"></div></div>
 <div class="xp-balloon" role="status"><span class="x">×</span><b>${IC.drive}<span></span></b><div></div></div>
 <button class="xp-exit">Close laptop ✕</button>`;
 const desk=root.querySelector('.xp-desk'),icons=root.querySelector('.xp-icons'),tbtns=root.querySelector('.xp-tbtns'),menu=root.querySelector('.xp-menu'),startB=root.querySelector('.xp-start'),balloon=root.querySelector('.xp-balloon');
-root.querySelector('.av').style.backgroundImage=`url(${A['c-cover']})`;
+root.querySelector('.av').style.backgroundImage=`url(${A['c-cover']})`;desk.style.backgroundImage=`url(${A['wall']})`;
 const clk=root.querySelector('.clk');const tickClock=()=>{clk.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};tickClock();setInterval(tickClock,15000);
 /* double-click that also works on touch */
 function onOpen(el,fn,sel){let lt=0;el.addEventListener('click',e=>{sel&&sel();const n=Date.now();if(e.pointerType==='touch'||matchMedia('(pointer:coarse)').matches||n-lt<420){lt=0;fn()}else lt=n});el.addEventListener('keydown',e=>{if(e.key==='Enter')fn()})}
