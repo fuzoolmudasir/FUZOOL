@@ -913,7 +913,8 @@ function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/
 
 /* ---------- resize ---------- */
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);bloom.setSize(innerWidth,innerHeight);film.uniforms.res.value.set(innerWidth,innerHeight);coverSky()});
-lt.textContent='Opening the store…';window.__ph={open:i=>open(clickable[i]),close,camera,controls,useLaptop,toggleUSB,XP,BF};
+lt.textContent='Opening the store…';new MutationObserver(()=>{try{parent.postMessage({fz:'pharmacy-viewing',v:document.body.classList.contains('viewing')},'*')}catch(e){}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+window.__ph={open:i=>open(clickable[i]),close,camera,controls,useLaptop,toggleUSB,XP,BF};
 </script>
 </body>
 </html>
