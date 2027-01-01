@@ -679,6 +679,7 @@ button.seg.sr2{border-left:1px dashed var(--ink)!important}
 .vprof::first-line{color:var(--o);font-weight:600}
 .vprof::after{content:"_";color:var(--o);animation:fzBlink 1s steps(1) infinite}
 @keyframes fzBlink{50%{opacity:0}}
+li[data-wyrd][hidden]{display:none!important}
 /* pharmacy mode */
 .rxt{display:inline-flex;align-items:center;gap:8px;height:auto;padding:0;border:none;background:none;color:var(--ink);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.62;cursor:pointer;transition:opacity .35s}
 .rxt:hover,.rxt:focus-visible,.rxt[aria-checked=true]{opacity:1}
@@ -854,9 +855,9 @@ body.ov .blue{visibility:hidden}
     <section class="ab-cell ab-12 st-feat" id="st-feat" hidden></section>
     <section class="ab-cell ab-12" id="st-clients"><span class="ab-k" data-t>02 — Selected work</span>
      <ol class="ab-list">
-      <li class="flip" data-flip="hoor"><b>Daniyal Omar × CGF</b><span><span data-t>"Hoor": cover art</span> <em class="wyrd">with Wyrd Co.</em></span></li>
-      <li class="flip" data-flip="wyrd"><b>Wyrd Co.</b><span data-t>Branding, merch and sticker sheets</span></li>
-      <li class="flip" data-flip="uzair"><b>Uzair Jaswal</b><span><span data-t>The Comeback Tour 2026: tour posters</span> <em class="wyrd">with Wyrd Co.</em></span></li>
+      <li hidden data-wyrd class="flip" data-flip="hoor"><b>Daniyal Omar × CGF</b><span><span data-t>"Hoor": cover art</span> <em class="wyrd">with Wyrd Co.</em></span></li>
+      <li hidden data-wyrd class="flip" data-flip="wyrd"><b>Wyrd Co.</b><span data-t>Branding, merch and sticker sheets</span></li>
+      <li hidden data-wyrd class="flip" data-flip="uzair"><b>Uzair Jaswal</b><span><span data-t>The Comeback Tour 2026: tour posters</span> <em class="wyrd">with Wyrd Co.</em></span></li>
       <li class="flip" data-flip="alemam"><b>Alemam</b><span data-t>"Ek Dam Mast": cover art and creative direction</span></li>
       <li class="flip" data-flip="hashim"><b>Hashim Ishaq</b><span><span data-t>"For the President": cover art</span> <em class="unrel" data-t>Unreleased</em></span></li>
       <li class="flip" data-yt="tyF9lEM8QsY" tabindex="0" role="link" aria-label="Ali Soomro, B.I.TT EP. Opens on YouTube"><b>Ali Soomro</b><span data-t>B.I.TT EP: five thumbnails, full creative ownership</span></li>
